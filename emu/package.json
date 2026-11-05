@@ -1,0 +1,19 @@
+{
+    "name": "ci-emu",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Émulateur System 7.5.3 auto-hébergé (Basilisk II en WebAssembly), dérivé d'Infinite Mac.",
+    "scripts": {
+        "sw": "esbuild src/emulator/emulator-service-worker.ts --bundle --format=iife --target=es2020 --alias:@=./src --outfile=public/sw.js",
+        "dev": "npm run sw && vite",
+        "build": "npm run sw && vite build && python3 -I scripts/prune_dist.py",
+        "preview": "vite preview",
+        "disk": "python3 -I scripts/chunk_disk.py"
+    },
+    "dependencies": {
+        "esbuild": "^0.28.2",
+        "ringbuf.js": "^0.3.6",
+        "vite": "^8.3.6"
+    }
+}

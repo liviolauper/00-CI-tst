@@ -1,0 +1,5 @@
+node_modules
+dist
+# Généré par `npm run sw` à partir de src/emulator/emulator-service-worker.ts
+public/sw.js
+local
