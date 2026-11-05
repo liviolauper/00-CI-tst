@@ -90,6 +90,13 @@ import {type EmulatorSettings} from "@/emulator/ui/settings";
 import {createScrnResourceOverlays} from "@/emulator/ui/scrn-resource-overlay";
 import {createBeOSScreenSettingsOverlays} from "@/emulator/ui/beos-screen-settings-overlay";
 
+// Chemin absolu du dossier de l'émulateur (ex. "/emu/" ou "/projet/emu/") : scope du
+// service worker et préfixe des chunks de disque. Dérivé de l'URL de la page pour que
+// le dossier soit relogeable (voir `base: "./"` dans vite.config.ts).
+function emulatorBasePath(): string {
+    return new URL(import.meta.env.BASE_URL, location.href).pathname;
+}
+
 export type EmulatorConfig = {
     machine: MachineDef;
     ramSize?: MachineDefRAMSize;
@@ -1256,8 +1263,8 @@ export class Emulator {
         // toute la page sans en-tête Service-Worker-Allowed.
         this.#serviceWorkerReady = new Promise((resolve, reject) => {
             navigator.serviceWorker
-                .register(`${import.meta.env.BASE_URL}sw.js`, {
-                    scope: import.meta.env.BASE_URL,
+                .register(`${emulatorBasePath()}sw.js`, {
+                    scope: emulatorBasePath(),
                 })
                 .then(registration => {
                     const init = (serviceWorker: ServiceWorker) => {
@@ -1359,7 +1366,7 @@ async function loadDisks(
 
         return {
             ...spec,
-            baseUrl: `${import.meta.env.BASE_URL}Disk`,
+            baseUrl: `${emulatorBasePath()}Disk`,
             prefetchChunks: d.prefetchChunks,
             persistent: d.persistent,
             isFloppy: d.isFloppy,

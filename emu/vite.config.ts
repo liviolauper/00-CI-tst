@@ -85,10 +85,10 @@ function localFiles(): Plugin {
     };
 }
 
-export default defineConfig({
-    // Chemin final dans le site : /emu/ (le service worker, les chunks de disque
-    // et les assets en dépendent, voir src/emulator/ui/ui.ts).
-    base: "/emu/",
+export default defineConfig(({command}) => ({
+    // Dev : /emu/ (chemin fixe). Build : base relative, le dossier peut être déposé
+    // n'importe où dans le site (dist/emu/, /projet/emu/…), voir src/emulator/ui/ui.ts.
+    base: command === "build" ? "./" : "/emu/",
     resolve: {
         alias: {"@": fileURLToPath(new URL("./src", import.meta.url))},
     },
@@ -99,4 +99,4 @@ export default defineConfig({
     preview: {host: "127.0.0.1", port: 5175, headers},
     build: {outDir: "dist", assetsDir: "assets", chunkSizeWarningLimit: 2048},
     clearScreen: false,
-});
+}));

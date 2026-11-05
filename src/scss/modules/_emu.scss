@@ -1,0 +1,14 @@
+// Émulateur System 7.5.3 + ClarisImpact 2.0 (iframe vers emu/), écran 640×480.
+.emu {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.emu__frame {
+  display: block;
+  width: 640px;
+  height: 480px;
+  border: 0;
+  background: #000;
+}
