@@ -6,6 +6,7 @@
     "clean:output": "rimraf dist",
     "clean:cache": "rimraf .parcel-cache",
     "postinstall": "npm --prefix emu install",
+    "ux": "parcel src/tstUXI.html",
     "emu:build": "npm --prefix emu run build",
     "dev": "npm run emu:build && npm run clean:cache && parcel src/index.html",
     "build": "npm run emu:build && npm run clean:output && parcel build src/index.html --public-url '.' --no-cache && node scripts/copy-emu.mjs"

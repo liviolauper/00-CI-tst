@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claris'Impact — test d'interface</title>
+
+    <!-- Polices de la DA : Fraunces (titres, voix de Nonno), DM Sans (texte),
+         Pixelify Sans (rétro, substitut libre de Chicago/Geneva) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Pixelify+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="scss/main.scss" />
+  </head>
+
+  <!-- Tout le style de cette page est rangé sous .ux (voir _tstUXI.scss) pour ne pas
+       toucher à index.html. data-mode : "neo" par défaut ; "retro" sur les blocs
+       qui imitent System 7.5.3. -->
+  <body class="ux" data-mode="neo">
+    <!-- ============================================================
+         1. BARRE DU HAUT — wordmark, chapitre en cours, progression
+         ============================================================ -->
+    <header class="ux-bar">
+      <a class="ux-bar__mark" href="#top">Claris<span class="apos">’</span>Impact</a>
+      <p class="ux-bar__chapter" data-chapter-label>Introduction</p>
+      <div class="ux-bar__progress" aria-hidden="true">
+        <span class="ux-bar__progress-fill"></span>
+      </div>
+    </header>
+
+    <main class="story" id="top">
+      <!-- ==========================================================
+           2. HÉROS — titre, accroche, fond « Aurore » animé au scroll
+           ========================================================== -->
+      <section class="hero" data-chapter="Introduction" data-audio-start="0">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <p class="caption">Le récit d’un logiciel</p>
+          <h1 class="hero__title" data-scrub>
+            Claris<span class="apos">’</span>Impact
+          </h1>
+          <p class="lead">
+            L’impact de Claris : l’histoire d’un logiciel de création graphique
+            pour Mac, racontée au rythme du défilement.
+          </p>
+          <p class="hero__cue">Faites défiler ↓</p>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           3. CHAPITRE 1 — rythme : texte principal au centre (640 px),
+           anecdotes sur le côté (280 px), exercice optionnel entre deux blocs
+           ========================================================== -->
+      <section
+        class="chapter"
+        data-chapter="Chapitre 1 · Naissance"
+        data-audio-start="20"
+      >
+        <!-- 3.1 Ouverture du chapitre (narration principale) -->
+        <div class="beat" data-narration="Ouverture du chapitre 1.">
+          <article class="main reveal">
+            <p class="caption">Chapitre 1</p>
+            <h2 class="title">Chapitre 1 · Naissance</h2>
+            <p class="subtitle">Une histoire en trois temps</p>
+            <p class="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat.
+            </p>
+          </article>
+        </div>
+
+        <!-- 3.2 Narration principale seule -->
+        <div class="beat" data-narration="Présentation de ClarisImpact.">
+          <article class="main reveal">
+            <h3 class="heading">ClarisImpact</h3>
+            <p class="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis
+              aute irure dolor in reprehenderit in voluptate velit esse cillum
+              dolore eu fugiat nulla pariatur.
+            </p>
+          </article>
+        </div>
+
+        <!-- ========================================================
+             4. EXERCICE OPTIONNEL — fenêtre « System 7.5.3 » 640×480
+             (mode rétro). Ici une maquette ; plus tard : l'émulateur
+             (iframe emu/) ou une simulation JS. Fermable par « skip ».
+             ======================================================== -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise" data-mode="retro" data-exercise>
+          <div class="retro-window">
+            <!-- Barre de menus (20 px) -->
+            <ul class="retro-menubar" aria-hidden="true">
+              <li class="retro-menubar__apple"></li>
+              <li>File</li>
+              <li>Edit</li>
+              <li>View</li>
+              <li>Layout</li>
+              <li>Arrange</li>
+              <li class="retro-menubar__clock">11:25 AM</li>
+            </ul>
+            <!-- Barre de titre -->
+            <div class="retro-titlebar">
+              <span class="retro-titlebar__box"></span>
+              <span class="retro-titlebar__name">Untitled 1 – Drawing</span>
+            </div>
+            <!-- Zone de travail : consigne, modèle, cadre vide, palette -->
+            <div class="retro-canvas">
+              <p class="retro-canvas__step">Exercice 1.</p>
+              <h3 class="retro-canvas__task">
+                Reproduire le logo de ClarisImpact 2.0 à l’aide des formes de
+                base
+              </h3>
+              <div class="retro-canvas__frames">
+                <div class="retro-frame retro-frame--model" role="img" aria-label="Logo modèle"></div>
+                <div class="retro-frame retro-frame--work" data-drop-zone></div>
+              </div>
+              <!-- Palette d'outils flottante -->
+              <div class="retro-palette" role="toolbar" aria-label="Outils de dessin">
+                <button type="button" class="retro-tool" data-tool="line">╲</button>
+                <button type="button" class="retro-tool" data-tool="elbow">┐</button>
+                <button type="button" class="retro-tool" data-tool="rect">▭</button>
+                <button type="button" class="retro-tool" data-tool="oval">◯</button>
+                <button type="button" class="retro-tool" data-tool="poly">⬠</button>
+                <button type="button" class="retro-tool" data-tool="pick">✎</button>
+              </div>
+            </div>
+          </div>
+          <!-- Bouton pour passer l'exercice (jaune, déborde de la fenêtre) -->
+          <button type="button" class="skip" data-skip>skip l’exercice</button>
+        </section>
+        <!-- Remplace l'exercice une fois passé -->
+        <p class="exercise-skipped" hidden data-exercise-skipped>
+          Exercice passé.
+          <button type="button" class="link" data-unskip>Le rouvrir</button>
+        </p>
+
+        <!-- 3.3 Anecdote à gauche + narration principale (grisée quand active) -->
+        <div
+          class="beat beat--anecdote beat--left"
+          data-narration="Anecdote : le collage d’anniversaire de Carla, 6 ans."
+        >
+          <aside class="side reveal">
+            <p class="caption">// narration secondaire · anecdote</p>
+            <h4 class="side__title">Collage anniversaire Carla 6 ans</h4>
+            <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="ph-image" role="img" aria-label="Image à venir"></div>
+          </aside>
+          <article class="main reveal">
+            <h3 class="heading">Claris International Inc.</h3>
+            <p class="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+              reprehenderit in voluptate velit esse cillum dolore eu fugiat
+              nulla pariatur.
+            </p>
+          </article>
+        </div>
+
+        <!-- 3.4 Narration principale seule -->
+        <div class="beat" data-narration="Suite du récit.">
+          <article class="main reveal">
+            <p class="body">
+              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+              officia deserunt mollit anim id est laborum. Sed ut perspiciatis
+              unde omnis iste natus error sit voluptatem accusantium doloremque
+              laudantium.
+            </p>
+          </article>
+        </div>
+
+        <!-- 3.5 Anecdote à droite (citation de Nonno) -->
+        <div
+          class="beat beat--anecdote beat--right"
+          data-narration="Anecdote de Nonno : les organigrammes."
+        >
+          <article class="main reveal">
+            <h3 class="heading">Un logiciel d’organigrammes</h3>
+            <p class="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+          </article>
+          <aside class="side reveal">
+            <p class="caption">// narration secondaire · anecdote</p>
+            <blockquote class="anecdote">
+              « Moi, je dessinais déjà mes organigrammes là-dessus. » — Nonno
+            </blockquote>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           5. TRANSITION — vers le chapitre 1b (dégradé « Crépuscule »)
+           ========================================================== -->
+      <section class="next" data-chapter="Chapitre 1b" data-audio-start="200">
+        <p class="caption">Chapitre 1b</p>
+        <h2 class="title">À suivre</h2>
+        <p class="lead">Portrait de son créateur (éventuel).</p>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         6. PIED DE PAGE — fond « Nuit »
+         ============================================================ -->
+    <footer class="ux-footer">
+      <p>Claris’Impact · test d’interface · sans audio réel</p>
+    </footer>
+
+    <!-- ============================================================
+         7. LECTEUR AUDIO — fixé en bas. Sans fichier : la durée est simulée
+         et suit le scroll. Avec fichier : renseigner data-src (voir tstUXI.js).
+         ============================================================ -->
+    <section class="player" aria-label="Narration audio" data-player data-src="" data-duration="240">
+      <audio class="player__audio" preload="none"></audio>
+
+      <div class="player__controls">
+        <button type="button" class="player__btn" data-player-prev aria-label="Chapitre précédent">⏮</button>
+        <button type="button" class="player__btn player__btn--main" data-player-toggle aria-label="Lecture" aria-pressed="false">▶</button>
+        <button type="button" class="player__btn" data-player-next aria-label="Chapitre suivant">⏭</button>
+      </div>
+
+      <div class="player__track">
+        <p class="player__label" data-player-label>Introduction</p>
+        <input
+          class="player__range"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          aria-label="Progression de la narration"
+          data-player-range
+        />
+      </div>
+
+      <p class="player__time"><span data-player-current>0:00</span> / <span data-player-total>4:00</span></p>
+
+      <div class="player__options">
+        <button type="button" class="player__btn" data-player-mute aria-label="Couper le son" aria-pressed="false">🔊</button>
+        <button type="button" class="player__btn player__btn--text" data-player-speed aria-label="Vitesse">1×</button>
+        <button type="button" class="player__btn player__btn--text" data-player-transcript aria-label="Afficher le texte" aria-pressed="false">Texte</button>
+      </div>
+
+      <!-- Transcription du passage en cours (accessibilité) -->
+      <p class="player__transcript" hidden data-player-transcript-box></p>
+    </section>
+
+    <script src="js/tstUXI.js" type="module"></script>
+  </body>
+</html>

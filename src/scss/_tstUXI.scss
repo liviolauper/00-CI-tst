@@ -1,0 +1,725 @@
+// ==========================================================================
+// tstUXI — version de test de l'interface Claris'Impact (repère général).
+// Tout est rangé sous .ux pour ne pas toucher aux autres pages.
+// Sommaire :
+//   1. Tokens (primitives, sémantiques Neo/Rétro, forme, mouvement, mise en page)
+//   2. Base et typographie
+//   3. Barre du haut
+//   4. Héros
+//   5. Chapitre : colonnes, blocs, zoning principal / secondaire
+//   6. Seuil Neo → Rétro (dissolution tramée)
+//   7. Exercice : fenêtre System 7.5.3
+//   8. Transition et pied de page
+//   9. Lecteur audio
+//  10. Apparitions au scroll, responsive, mouvement réduit
+// ==========================================================================
+
+// ---------------------------------------------------------------------------
+// 1. TOKENS — reprise de la page « DA » du Figma RefRech.
+//    Les sémantiques (--surface-*, --text-*…) changent selon data-mode.
+// ---------------------------------------------------------------------------
+.ux {
+  // Primitives néo
+  --neo-mint: #8fe3b0;
+  --neo-lemon: #fff08a;
+  --neo-apricot: #ffc183;
+  --neo-coral: #ff8f8f;
+  --neo-rose: #f7a6dc;
+  --neo-periwinkle: #8c8cff;
+  --neo-claris-blue: #3030dd;
+  --neo-paper: #faf7f2;
+  --neo-cream: #f2ebe1;
+  --neo-sand: #e4dccd;
+  --neo-white: #ffffff;
+  --neo-ink: #1b1a3a;
+  --neo-ink-soft: #55527a;
+  --neo-night: #12112b;
+
+  // Primitives rétro (relevées sur System 7.5.3)
+  --retro-black: #000000;
+  --retro-white: #ffffff;
+  --retro-platinum: #e7e7e7;
+  --retro-grey-mid: #b4b4b9;
+  --retro-grey-dark: #888888;
+  --retro-highlight: #b4b4ff;
+  --retro-stripe-yellow: #ffff00;
+  --retro-stripe-orange: #ff8800;
+
+  // Dégradés (le rétro n'en a pas : seulement des aplats)
+  --grad-aurore: linear-gradient(135deg, #8fe3b0, #fff08a, #ffc183, #ff8f8f, #f7a6dc, #8c8cff);
+  --grad-aube: linear-gradient(135deg, #8fe3b0, #fff08a, #ffc183);
+  --grad-crepuscule: linear-gradient(135deg, #ff8f8f, #f7a6dc, #8c8cff);
+  --grad-ciel: linear-gradient(135deg, #8c8cff, #8fe3b0);
+  --grad-nuit: linear-gradient(160deg, #12112b, #1b1a3a, #3030dd);
+
+  // Espacement (base 2 px)
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  // Mise en page (zoning du 05.11)
+  --page-max: 1440px;
+  --page-margin: 72px;
+  --col-main: 640px;
+  --col-side: 280px;
+  --gap: 48px;
+  --menubar-height: 20px;
+
+  // Polices
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "DM Sans", system-ui, sans-serif;
+  --font-retro: "Pixelify Sans", "Chicago", monospace;
+}
+
+// Mode Neo (par défaut) : arrondis généreux, ombres diffuses, mouvement lent
+.ux,
+.ux [data-mode="neo"] {
+  --surface-page: var(--neo-paper);
+  --surface-raised: var(--neo-white);
+  --surface-sunken: var(--neo-cream);
+  --surface-inverse: var(--neo-night);
+  --text-primary: var(--neo-ink);
+  --text-secondary: var(--neo-ink-soft);
+  --text-inverse: var(--neo-paper);
+  --border-default: var(--neo-sand);
+  --border-strong: var(--neo-ink);
+  --accent-primary: var(--neo-claris-blue);
+  --accent-highlight: var(--neo-periwinkle);
+  --accent-warm: var(--neo-apricot);
+
+  --radius-card: 28px;
+  --radius-window: 20px;
+  --radius-control: 999px;
+  --radius-image: 16px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  --elevation-1: 0 2px 8px rgb(27 26 58 / 8%);
+  --elevation-2: 0 12px 32px rgb(27 26 58 / 12%);
+
+  --duration-fast: 240ms;
+  --duration-base: 600ms;
+  --duration-slow: 1200ms;
+  --duration-glacial: 2400ms;
+  --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-emphasis: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+// Mode Rétro : carré, ombres dures décalées, mouvement par paliers (steps)
+.ux [data-mode="retro"] {
+  --surface-page: var(--retro-platinum);
+  --surface-raised: var(--retro-platinum);
+  --surface-sunken: var(--retro-white);
+  --surface-inverse: var(--retro-black);
+  --text-primary: var(--retro-black);
+  --text-secondary: var(--retro-grey-dark);
+  --text-inverse: var(--retro-white);
+  --border-default: var(--retro-black);
+  --border-strong: var(--retro-black);
+  --accent-primary: #0000ee;
+  --accent-highlight: var(--retro-highlight);
+  --accent-warm: var(--retro-stripe-orange);
+
+  --radius-card: 0;
+  --radius-window: 0;
+  --radius-control: 6px;
+  --radius-image: 0;
+  --border-width: 1px;
+  --border-width-strong: 3px;
+
+  --elevation-1: 1px 1px 0 var(--retro-black);
+  --elevation-2: 4px 4px 0 var(--retro-black);
+
+  --duration-fast: 80ms;
+  --duration-base: 160ms;
+  --duration-slow: 480ms;
+  --duration-glacial: 960ms;
+  --ease-standard: steps(4, end);
+  --ease-emphasis: steps(8, end);
+}
+
+// ---------------------------------------------------------------------------
+// 2. BASE ET TYPOGRAPHIE — échelle de styles « Neo/… » et « Retro/… »
+// ---------------------------------------------------------------------------
+.ux {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  .caption {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .subtitle {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.25;
+    margin-top: var(--space-sm);
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .lead {
+    font-size: 22px;
+    line-height: 1.5;
+  }
+  .body {
+    margin-top: var(--space-md);
+  }
+  .small {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .anecdote {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .link {
+    background: none;
+    border: 0;
+    color: var(--accent-primary);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+  }
+
+  // Apostrophe du wordmark : dégradé Aurore (clip sur le texte)
+  .apos {
+    background: var(--grad-aurore);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  // Image à venir (placeholder)
+  .ph-image {
+    aspect-ratio: 4 / 3;
+    background:
+      linear-gradient(135deg, transparent 55%, rgb(27 26 58 / 80%) 55% 100%) 0 0 / 100% 100%,
+      var(--neo-sand);
+    border-radius: var(--radius-image);
+    margin-top: var(--space-md);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. BARRE DU HAUT — wordmark, chapitre en cours, progression globale
+// ---------------------------------------------------------------------------
+.ux-bar {
+  align-items: center;
+  backdrop-filter: blur(8px);
+  background: rgb(250 247 242 / 80%);
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: space-between;
+  padding: var(--space-md) var(--page-margin);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+
+  &__mark {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 300;
+    text-decoration: none;
+  }
+  &__chapter {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  &__progress {
+    background: var(--border-default);
+    bottom: 0;
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
+  &__progress-fill {
+    background: var(--grad-aurore);
+    display: block;
+    height: 100%;
+    transform: scaleX(var(--story-progress, 0));
+    transform-origin: left;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. HÉROS — fond « Aurore » dont la position suit le scroll (--hero-p, 0→1)
+// ---------------------------------------------------------------------------
+.hero {
+  align-items: center;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: var(--space-5xl) var(--page-margin);
+  position: relative;
+
+  &__bg {
+    background: var(--grad-aurore);
+    background-position: calc(var(--hero-p, 0) * 100%) 50%;
+    background-size: 220% 220%;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    inset: 0;
+    opacity: 0.55;
+    position: absolute;
+  }
+  &__inner {
+    margin: 0 auto;
+    max-width: var(--col-main);
+    position: relative;
+  }
+  &__title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    margin: var(--space-md) 0 var(--space-lg);
+    transform: translateY(calc(var(--hero-p, 0) * 60px));
+  }
+  &__cue {
+    color: var(--text-secondary);
+    margin-top: var(--space-3xl);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 5. CHAPITRE — grille 3 colonnes [côté 280 | principale 640 | côté 280].
+//    .beat = un « temps » du récit. .beat--anecdote : quand il est actif
+//    (JS : .is-active), la narration principale se décale et se grise.
+// ---------------------------------------------------------------------------
+.chapter {
+  margin: 0 auto;
+  max-width: var(--page-max);
+  padding: var(--space-5xl) var(--page-margin);
+}
+
+.beat {
+  align-items: start;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: var(--col-side) var(--col-main) var(--col-side);
+  margin-bottom: var(--space-5xl);
+
+  .main {
+    grid-column: 2;
+    grid-row: 1;
+    transition:
+      transform var(--duration-slow) var(--ease-standard),
+      color var(--duration-slow) var(--ease-standard);
+  }
+  .side {
+    background: var(--surface-raised);
+    border-radius: var(--radius-card);
+    box-shadow: var(--elevation-1);
+    grid-row: 1;
+    padding: var(--space-lg);
+    position: sticky;
+    top: 96px;
+    transition: opacity var(--duration-slow) var(--ease-standard);
+    &__title {
+      font-size: 18px;
+      font-weight: 500;
+      margin: var(--space-sm) 0;
+    }
+  }
+
+  // Côté de l'anecdote
+  &--left .side {
+    grid-column: 1;
+  }
+  &--right .side {
+    grid-column: 3;
+  }
+
+  // Anecdote inactive : discrète. Active : principale décalée de l'autre côté, grise.
+  &--anecdote .side {
+    opacity: 0.45;
+  }
+  &--anecdote.is-active .side {
+    opacity: 1;
+  }
+  &--left.is-active .main {
+    color: var(--text-secondary);
+    transform: translateX(calc((var(--col-side) + var(--gap)) / 2));
+  }
+  &--right.is-active .main {
+    color: var(--text-secondary);
+    transform: translateX(calc((var(--col-side) + var(--gap)) / -2));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. SEUIL NEO → RÉTRO — le fond « Aurore » se dissout en damier 16 px
+//    (clin d'œil à la trame de Bayer) jusqu'au gris Platine du System 7.5.3.
+// ---------------------------------------------------------------------------
+.threshold {
+  background: var(--grad-aurore);
+  height: 240px;
+  margin: 0 calc(var(--page-margin) * -1);
+  position: relative;
+
+  &::after {
+    background:
+      linear-gradient(to right, transparent 70%, var(--retro-platinum) 100%),
+      repeating-conic-gradient(var(--retro-platinum) 0 25%, transparent 0 50%) 0 0 / 32px 32px;
+    content: "";
+    inset: 0;
+    mask-image: linear-gradient(to right, transparent 0%, #000 90%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 90%);
+    position: absolute;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 7. EXERCICE — fenêtre System 7.5.3 de 640×480 (mode rétro : angles droits,
+//    ombres dures, police pixel). Le contenu est une maquette.
+// ---------------------------------------------------------------------------
+.exercise {
+  background: var(--retro-platinum);
+  margin: 0 calc(var(--page-margin) * -1);
+  padding: var(--space-4xl) var(--page-margin);
+  position: relative;
+
+  // Le bouton « skip » déborde de la fenêtre, comme sur le zoning
+  .skip {
+    background: #ffe630;
+    border: var(--border-width-strong) solid var(--retro-black);
+    border-radius: var(--radius-control);
+    box-shadow: var(--elevation-2);
+    cursor: pointer;
+    font-family: var(--font-text);
+    font-size: 18px;
+    margin: -24px auto 0;
+    padding: var(--space-md) var(--space-lg);
+    position: relative;
+    transform: translateX(calc(var(--col-main) / 2 - 80px));
+    display: block;
+    transition: transform var(--duration-fast) var(--ease-standard);
+    &:hover {
+      transform: translate(calc(var(--col-main) / 2 - 80px), -2px);
+    }
+  }
+}
+
+.exercise.is-skipped {
+  display: none;
+}
+
+.exercise-skipped {
+  color: var(--text-secondary);
+  margin: 0 auto var(--space-5xl);
+  max-width: var(--col-main);
+  text-align: center;
+}
+
+.retro-window {
+  background: var(--retro-white);
+  border: var(--border-width-strong) solid var(--retro-black);
+  box-shadow: var(--elevation-2);
+  font-family: var(--font-retro);
+  height: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  width: 640px;
+  max-width: 100%;
+}
+
+// Barre de menus (20 px)
+.retro-menubar {
+  align-items: center;
+  background: var(--retro-white);
+  border-bottom: var(--border-width) solid var(--retro-black);
+  display: flex;
+  font-size: 13px;
+  gap: var(--space-lg);
+  height: var(--menubar-height);
+  list-style: none;
+  padding: 0 var(--space-sm);
+
+  &__apple {
+    background: var(--grad-aurore);
+    border-radius: 50%;
+    height: 10px;
+    width: 10px;
+  }
+  &__clock {
+    margin-left: auto;
+  }
+}
+
+// Barre de titre rayée
+.retro-titlebar {
+  align-items: center;
+  background: repeating-linear-gradient(0deg, var(--retro-black) 0 1px, var(--retro-white) 1px 3px);
+  border-bottom: var(--border-width) solid var(--retro-black);
+  display: flex;
+  height: 20px;
+  justify-content: center;
+  position: relative;
+
+  &__box {
+    background: var(--retro-white);
+    border: var(--border-width) solid var(--retro-black);
+    height: 11px;
+    left: 8px;
+    position: absolute;
+    width: 11px;
+  }
+  &__name {
+    background: var(--retro-white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 var(--space-sm);
+  }
+}
+
+// Zone de travail : consigne, deux cadres, palette flottante
+.retro-canvas {
+  background:
+    radial-gradient(circle, var(--retro-grey-dark) 1px, transparent 1.5px) 0 0 / 32px 32px,
+    var(--retro-white);
+  height: calc(100% - 40px);
+  padding: var(--space-lg);
+  position: relative;
+
+  &__step {
+    font-size: 16px;
+  }
+  &__task {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: var(--space-xs) 0 var(--space-lg);
+  }
+  &__frames {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: 1fr 1fr;
+    padding-left: 64px; // place pour la palette
+  }
+}
+
+.retro-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--retro-white);
+  border: var(--border-width-strong) solid var(--retro-black);
+
+  // Logo modèle (maquette : dégradé Aurore + forme)
+  &--model {
+    background: var(--grad-aurore);
+  }
+  // Zone de dépôt : retour visuel quand un outil est choisi (JS)
+  &--work.is-armed {
+    background: var(--retro-highlight);
+  }
+}
+
+.retro-palette {
+  background: var(--retro-white);
+  border: var(--border-width) solid var(--retro-black);
+  display: grid;
+  gap: 2px;
+  grid-template-columns: 1fr 1fr;
+  left: var(--space-lg);
+  padding: 2px;
+  position: absolute;
+  top: 130px;
+  width: 52px;
+}
+
+.retro-tool {
+  background: var(--retro-platinum);
+  border: var(--border-width) solid var(--retro-black);
+  cursor: pointer;
+  font-size: 12px;
+  height: 22px;
+  line-height: 1;
+  &.is-active {
+    background: var(--retro-black);
+    color: var(--retro-white);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 8. TRANSITION (vers 1b) ET PIED DE PAGE (« Nuit »)
+// ---------------------------------------------------------------------------
+.next {
+  background: var(--grad-crepuscule);
+  border-radius: var(--radius-card);
+  margin: 0 var(--page-margin) var(--space-5xl);
+  padding: var(--space-5xl) var(--space-2xl);
+  text-align: center;
+}
+
+.ux-footer {
+  background: var(--grad-nuit);
+  color: var(--text-inverse);
+  padding: var(--space-4xl) var(--page-margin) 160px; // place pour le lecteur
+  text-align: center;
+}
+
+// ---------------------------------------------------------------------------
+// 9. LECTEUR AUDIO — pastille fixe en bas. Boutons : précédent / lecture /
+//    suivant, barre de progression, temps, muet, vitesse, transcription.
+// ---------------------------------------------------------------------------
+.player {
+  align-items: center;
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-card);
+  bottom: var(--space-md);
+  box-shadow: var(--elevation-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: var(--space-md) var(--space-lg);
+  position: fixed;
+  transform: translateX(-50%);
+  width: 860px;
+  z-index: 30;
+
+  &__controls,
+  &__options {
+    align-items: center;
+    display: flex;
+    gap: var(--space-sm);
+  }
+  &__track {
+    flex: 1;
+    min-width: 160px;
+  }
+  &__label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  &__range {
+    accent-color: var(--accent-primary);
+    width: 100%;
+  }
+  &__time {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  &__btn {
+    background: var(--surface-sunken);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-control);
+    color: var(--text-primary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 var(--space-sm);
+    transition: background var(--duration-fast) var(--ease-standard);
+
+    &:hover,
+    &[aria-pressed="true"] {
+      background: var(--accent-highlight);
+    }
+    &--main {
+      background: var(--grad-aube);
+      height: 48px;
+      min-width: 48px;
+    }
+    &--text {
+      font-size: 13px;
+    }
+  }
+  &__transcript {
+    border-top: var(--border-width) solid var(--border-default);
+    color: var(--text-secondary);
+    flex-basis: 100%;
+    font-size: 15px;
+    padding-top: var(--space-sm);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 10. APPARITIONS AU SCROLL, RESPONSIVE, MOUVEMENT RÉDUIT
+// ---------------------------------------------------------------------------
+.ux .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Sous 1180 px : une seule colonne, l'anecdote passe au-dessus du texte
+@media (max-width: 1180px) {
+  .ux {
+    --page-margin: 24px;
+  }
+  .beat {
+    grid-template-columns: minmax(0, var(--col-main));
+    justify-content: center;
+
+    .main,
+    .side {
+      grid-column: 1;
+      position: static;
+    }
+    .side {
+      grid-row: 1;
+      opacity: 1;
+    }
+    .main {
+      grid-row: 2;
+    }
+    &--anecdote.is-active .main {
+      transform: none;
+    }
+  }
+  .exercise .skip {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero__title,
+  .hero__bg {
+    transform: none;
+  }
+}
