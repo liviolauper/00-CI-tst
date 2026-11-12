@@ -6,7 +6,7 @@
 //   3. Anecdotes : activation du zoning principal / secondaire
 //   4. Progression du scroll (barre, héros, chapitre en cours)
 //   5. Lecteur audio (durée simulée tant qu'aucun fichier n'est fourni)
-//   6. Exercice : skip / réouverture, outils de la palette
+//   6. Exercices : fenêtres construites depuis le modèle, skip, palette
 //   7. Démarrage
 // GSAP (ScrollTrigger, pin…) viendra remplacer les sections 2 à 4 : chaque
 // fonction correspond à un ScrollTrigger à créer.
@@ -20,6 +20,8 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 const chapters = [...document.querySelectorAll("[data-chapter]")];
 const beats = [...document.querySelectorAll(".beat")];
+// Repères du récit (héros + blocs) : chacun porte data-audio-start (en secondes)
+const marks = [...document.querySelectorAll(".hero, .beat")];
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
@@ -82,7 +84,8 @@ function initAnecdotes() {
 // --------------------------------------------------------------------------
 const state = {
   chapter: chapters[0] ?? null, // chapitre actuellement lu
-  beat: null, // passage de narration actuellement lu
+  beat: null, // bloc de narration actuellement lu
+  mark: null, // repère courant (héros ou bloc), pour le lecteur
   listeners: [], // fonctions appelées à chaque mise à jour
 };
 
@@ -101,6 +104,7 @@ function updateScroll() {
 
   state.chapter = currentOf(chapters);
   state.beat = currentOf(beats) ?? null;
+  state.mark = currentOf(marks);
   document.querySelector("[data-chapter-label]").textContent = state.chapter?.dataset.chapter ?? "";
   state.listeners.forEach((listener) => listener(progress));
 }
@@ -123,9 +127,10 @@ function initScroll() {
 // --------------------------------------------------------------------------
 // 5. LECTEUR AUDIO — deux modes :
 //    - sans data-src : durée simulée (data-duration), position = scroll ;
-//    - avec data-src : vrai <audio>, recalé sur data-audio-start du chapitre
-//      quand le lecteur joue et que le lecteur de scroll change de passage.
-//    Chaque chapitre porte data-audio-start (secondes) : repères du récit.
+//    - avec data-src : vrai <audio>, recalé sur le data-audio-start du bloc
+//      quand le lecteur joue et que le scroll change de bloc.
+//    Chaque bloc porte data-audio-start (secondes) : repères du récit
+//    (ici calculés depuis le nombre de mots à 120 mots/minute).
 // --------------------------------------------------------------------------
 function initPlayer() {
   const player = document.querySelector("[data-player]");
@@ -154,12 +159,13 @@ function initPlayer() {
   if (hasAudio) ui.audio.src = player.dataset.src;
   ui.total.textContent = formatTime(duration);
 
-  // Affichage : temps, curseur, intitulé du chapitre, transcription du passage
+  // Affichage : temps, curseur, intitulé (chapitre · bloc), texte du bloc en cours
   const render = (progress) => {
+    const title = state.mark?.dataset.title;
     ui.range.value = Math.round(progress * 1000);
     ui.current.textContent = formatTime(progress * duration);
-    ui.label.textContent = state.chapter?.dataset.chapter ?? "";
-    ui.transcript.textContent = state.beat?.dataset.narration ?? "";
+    ui.label.textContent = [state.chapter?.dataset.chapter, title].filter(Boolean).join(" · ");
+    ui.transcript.textContent = state.beat?.querySelector(".body")?.textContent ?? "";
   };
   state.listeners.push(render);
 
@@ -201,39 +207,65 @@ function initPlayer() {
   };
   ui.range.addEventListener("input", () => seekTo(Number(ui.range.value) / 1000));
 
-  // Chapitre précédent / suivant
+  // Bloc précédent / suivant
   const jump = (step) => {
-    const index = chapters.indexOf(state.chapter);
-    const target = chapters[clamp(index + step, 0, chapters.length - 1)];
-    target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    const index = marks.indexOf(state.mark);
+    const target = marks[clamp(index + step, 0, marks.length - 1)];
+    target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   };
   ui.prev.addEventListener("click", () => jump(-1));
   ui.next.addEventListener("click", () => jump(1));
 
-  // Vrai audio : recaler sur le repère du chapitre lorsqu'il change
-  let lastChapter = state.chapter;
+  // Vrai audio : recaler sur le repère du bloc lorsqu'il change
+  let lastMark = state.mark;
   state.listeners.push(() => {
-    if (!hasAudio || !playing || state.chapter === lastChapter) return;
-    lastChapter = state.chapter;
-    ui.audio.currentTime = Number(state.chapter?.dataset.audioStart) || 0;
+    if (!hasAudio || !playing || state.mark === lastMark) return;
+    lastMark = state.mark;
+    ui.audio.currentTime = Number(state.mark?.dataset.audioStart) || 0;
   });
 }
 
 // --------------------------------------------------------------------------
-// 6. EXERCICE — « skip l'exercice » replie la fenêtre ; la palette arme la
-//    zone de travail (simple retour visuel : le vrai exercice viendra après).
+// 6. EXERCICES — chaque .exercise-slot du HTML reçoit une fenêtre System 7.5.3
+//    clonée depuis #exercise-template. « skip l'exercice » la replie (et
+//    « Le rouvrir » la rétablit) ; la palette arme la zone de travail (simple
+//    retour visuel : le vrai exercice viendra après).
 // --------------------------------------------------------------------------
-function initExercise() {
-  const exercise = document.querySelector("[data-exercise]");
-  const notice = document.querySelector("[data-exercise-skipped]");
-  if (!exercise || !notice) return;
+function buildExercise(slot, template) {
+  const { n, title, shapes, time, model, modelLabel, note } = slot.dataset;
+  const clone = template.content.cloneNode(true);
+  const fill = (name, text) => (clone.querySelector(`[data-slot="${name}"]`).textContent = text);
+  const exercise = clone.querySelector(".exercise");
+  const skipped = clone.querySelector(".exercise-skipped");
 
-  const setSkipped = (skipped) => {
-    exercise.classList.toggle("is-skipped", skipped);
-    notice.hidden = !skipped;
+  // Textes : consigne (déjà dans le slot), titre, durée et formes fournies
+  fill("step", `Exercice ${n}.`);
+  fill("title", title);
+  fill("task", slot.querySelector(".exercise-slot__task").textContent);
+  fill("meta", [shapes && `Formes : ${shapes}`, time && `Durée indicative : ${time}`].filter(Boolean).join(" · "));
+  fill("n", n);
+
+  // Modèle à reproduire (logo, photo) : cadre de gauche, sinon cadre de travail seul
+  const modelFrame = clone.querySelector('[data-slot="model"]');
+  modelFrame.hidden = !model;
+  clone.querySelector(".retro-canvas__frames").classList.toggle("retro-canvas__frames--solo", !model);
+  if (model) {
+    modelFrame.setAttribute("aria-label", modelLabel);
+    modelFrame.dataset.model = model;
+  }
+
+  // Note de production (ressource à fournir), hors fenêtre
+  const noteEl = clone.querySelector('[data-slot="note"]');
+  noteEl.hidden = !note;
+  if (note) noteEl.textContent = `À prévoir : ${note}`;
+
+  // Skip / réouverture
+  const setSkipped = (value) => {
+    exercise.classList.toggle("is-skipped", value);
+    skipped.hidden = !value;
   };
   exercise.querySelector("[data-skip]").addEventListener("click", () => setSkipped(true));
-  notice.querySelector("[data-unskip]").addEventListener("click", () => setSkipped(false));
+  skipped.querySelector("[data-unskip]").addEventListener("click", () => setSkipped(false));
 
   // Palette : un seul outil actif à la fois
   const tools = [...exercise.querySelectorAll(".retro-tool")];
@@ -246,13 +278,21 @@ function initExercise() {
       zone.classList.toggle("is-armed", !wasActive);
     })
   );
+
+  slot.replaceChildren(clone);
+}
+
+function initExercises() {
+  const template = document.querySelector("#exercise-template");
+  if (!template) return;
+  document.querySelectorAll(".exercise-slot").forEach((slot) => buildExercise(slot, template));
 }
 
 // --------------------------------------------------------------------------
 // 7. DÉMARRAGE
 // --------------------------------------------------------------------------
 initReveal();
+initExercises(); // avant initScroll : la hauteur de la page en dépend
 initAnecdotes();
 initScroll();
 initPlayer();
-initExercise();

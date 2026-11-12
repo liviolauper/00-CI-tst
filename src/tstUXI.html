@@ -38,188 +38,259 @@
       <section class="hero" data-chapter="Introduction" data-audio-start="0">
         <div class="hero__bg" aria-hidden="true"></div>
         <div class="hero__inner">
-          <p class="caption">Le récit d’un logiciel</p>
+          <p class="caption">Chapitres 1 et 1b · l’impact de Claris</p>
           <h1 class="hero__title" data-scrub>
             Claris<span class="apos">’</span>Impact
           </h1>
           <p class="lead">
-            L’impact de Claris : l’histoire d’un logiciel de création graphique
-            pour Mac, racontée au rythme du défilement.
+            Comment une entreprise a cherché à mettre l’image au service d’une
+            idée, à la portée de personnes qui n’étaient pas graphistes.
           </p>
           <p class="hero__cue">Faites défiler ↓</p>
         </div>
       </section>
 
+
       <!-- ==========================================================
-           3. CHAPITRE 1 — rythme : texte principal au centre (640 px),
-           anecdotes sur le côté (280 px), exercice optionnel entre deux blocs
+           3. CHAPITRE 1 — Claris et ClarisImpact
+           Rythme : un bloc de narration principale (640 px, au centre), suivi
+           de son exercice optionnel. Colonne secondaire (280 px) réservée
+           aux anecdotes de certains blocs.
            ========================================================== -->
       <section
         class="chapter"
-        data-chapter="Chapitre 1 · Naissance"
-        data-audio-start="20"
+        data-chapter="Chapitre 1 · Claris et ClarisImpact"
+        data-audio-start="0"
       >
-        <!-- 3.1 Ouverture du chapitre (narration principale) -->
-        <div class="beat" data-narration="Ouverture du chapitre 1.">
+
+        <!-- Bloc 1 · Montrer une idée -->
+        <div class="beat" data-title="Montrer une idée" data-audio-start="0">
           <article class="main reveal">
             <p class="caption">Chapitre 1</p>
-            <h2 class="title">Chapitre 1 · Naissance</h2>
-            <p class="subtitle">Une histoire en trois temps</p>
-            <p class="body">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat.
-            </p>
+            <h2 class="title">Chapitre 1 · Claris et ClarisImpact</h2>
+            <p class="caption caption--block">Bloc 1</p>
+            <h3 class="heading">Montrer une idée</h3>
+            <p class="body">ClarisImpact est un logiciel pour ordinateur Macintosh. Son éditeur, Claris, l’annonce en 1993. La version 1.0 est testée par la presse en 1994, la version 2.0 paraît en 1995. Le logiciel sert à fabriquer des images qui expliquent quelque chose : des schémas, des graphiques, des présentations.</p>
+            <p class="body">Le titre de cette page, « Claris’Impact », se lit « l’impact de Claris ». Le logiciel, lui, s’écrit ClarisImpact, en un seul mot. Ce récit suit un fil : comment une entreprise a cherché à mettre l’image au service d’une idée, à la portée de personnes qui n’étaient pas graphistes. Il commence en 1984, avec le Macintosh, et se termine par un portrait des fondateurs de Claris.</p>
           </article>
         </div>
 
-        <!-- 3.2 Narration principale seule -->
-        <div class="beat" data-narration="Présentation de ClarisImpact.">
-          <article class="main reveal">
-            <h3 class="heading">ClarisImpact</h3>
-            <p class="body">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis
-              aute irure dolor in reprehenderit in voluptate velit esse cillum
-              dolore eu fugiat nulla pariatur.
-            </p>
-          </article>
-        </div>
-
-        <!-- ========================================================
-             4. EXERCICE OPTIONNEL — fenêtre « System 7.5.3 » 640×480
-             (mode rétro). Ici une maquette ; plus tard : l'émulateur
-             (iframe emu/) ou une simulation JS. Fermable par « skip ».
-             ======================================================== -->
+        <!-- Exercice 1 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
         <div class="threshold" aria-hidden="true"></div>
-        <section class="exercise" data-mode="retro" data-exercise>
-          <div class="retro-window">
-            <!-- Barre de menus (20 px) -->
-            <ul class="retro-menubar" aria-hidden="true">
-              <li class="retro-menubar__apple"></li>
-              <li>File</li>
-              <li>Edit</li>
-              <li>View</li>
-              <li>Layout</li>
-              <li>Arrange</li>
-              <li class="retro-menubar__clock">11:25 AM</li>
-            </ul>
-            <!-- Barre de titre -->
-            <div class="retro-titlebar">
-              <span class="retro-titlebar__box"></span>
-              <span class="retro-titlebar__name">Untitled 1 – Drawing</span>
-            </div>
-            <!-- Zone de travail : consigne, modèle, cadre vide, palette -->
-            <div class="retro-canvas">
-              <p class="retro-canvas__step">Exercice 1.</p>
-              <h3 class="retro-canvas__task">
-                Reproduire le logo de ClarisImpact 2.0 à l’aide des formes de
-                base
-              </h3>
-              <div class="retro-canvas__frames">
-                <div class="retro-frame retro-frame--model" role="img" aria-label="Logo modèle"></div>
-                <div class="retro-frame retro-frame--work" data-drop-zone></div>
-              </div>
-              <!-- Palette d'outils flottante -->
-              <div class="retro-palette" role="toolbar" aria-label="Outils de dessin">
-                <button type="button" class="retro-tool" data-tool="line">╲</button>
-                <button type="button" class="retro-tool" data-tool="elbow">┐</button>
-                <button type="button" class="retro-tool" data-tool="rect">▭</button>
-                <button type="button" class="retro-tool" data-tool="oval">◯</button>
-                <button type="button" class="retro-tool" data-tool="poly">⬠</button>
-                <button type="button" class="retro-tool" data-tool="pick">✎</button>
-              </div>
-            </div>
-          </div>
-          <!-- Bouton pour passer l'exercice (jaune, déborde de la fenêtre) -->
-          <button type="button" class="skip" data-skip>skip l’exercice</button>
+        <section class="exercise-slot" data-exercise data-n="1" data-title="Le logo" data-shapes="disque, rectangle, ligne" data-time="2–3 min" data-model="logo" data-model-label="Logo de ClarisImpact 2.0 (à fournir)">
+          <p class="exercise-slot__task">le logo de ClarisImpact 2.0 est affiché à gauche de l’écran. À droite, dans le fichier fourni, le reproduire avec quelques formes de base (disque, rectangle, ligne droite). Il n’y a pas de bonne réponse : l’objectif est de prendre la souris en main.</p>
         </section>
-        <!-- Remplace l'exercice une fois passé -->
-        <p class="exercise-skipped" hidden data-exercise-skipped>
-          Exercice passé.
-          <button type="button" class="link" data-unskip>Le rouvrir</button>
-        </p>
 
-        <!-- 3.3 Anecdote à gauche + narration principale (grisée quand active) -->
-        <div
-          class="beat beat--anecdote beat--left"
-          data-narration="Anecdote : le collage d’anniversaire de Carla, 6 ans."
-        >
+        <!-- Bloc 2 · Un Macintosh, puis une filiale -->
+        <div class="beat" data-title="Un Macintosh, puis une filiale" data-audio-start="58">
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 2</p>
+            <h3 class="heading">Un Macintosh, puis une filiale</h3>
+            <p class="body">En 1984, Apple lance le Macintosh, un ordinateur que l’on pilote à la souris. Il est livré avec deux logiciels : MacWrite, pour écrire, et MacPaint, pour dessiner à main levée. MacDraw, qui permet d’assembler des formes et du texte, sort la même année.</p>
+            <p class="body">En 1987, Apple crée une filiale, Claris, et lui confie plusieurs de ses logiciels, notamment MacWrite et MacPaint. MacDraw passe lui aussi chez Claris, qui le fait évoluer. Le chapitre 1b revient sur les personnes et les raisons de cette création. Ce catalogue de départ offre déjà trois manières de produire une image ou un document : écrire, peindre, dessiner.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 2 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="2" data-title="Un Macintosh de 1984" data-shapes="rectangles, rectangle arrondi" data-time="1–2 min">
+          <p class="exercise-slot__task">avec un grand rectangle (le boîtier), un carré (l’écran), un rectangle fin (la fente à disquette) et un petit rectangle arrondi (la souris), composer un ordinateur.</p>
+        </section>
+
+        <!-- Bloc 3 · Du dessin à la bureautique -->
+        <div class="beat beat--anecdote beat--left" data-title="Du dessin à la bureautique" data-audio-start="110">
+          <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
           <aside class="side reveal">
-            <p class="caption">// narration secondaire · anecdote</p>
-            <h4 class="side__title">Collage anniversaire Carla 6 ans</h4>
-            <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <p class="caption">// narration secondaire · anecdote à venir</p>
             <div class="ph-image" role="img" aria-label="Image à venir"></div>
           </aside>
           <article class="main reveal">
-            <h3 class="heading">Claris International Inc.</h3>
-            <p class="body">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-              reprehenderit in voluptate velit esse cillum dolore eu fugiat
-              nulla pariatur.
-            </p>
+            <p class="caption caption--block">Bloc 3</p>
+            <h3 class="heading">Du dessin à la bureautique</h3>
+            <p class="body">En 1990, Claris achète un programme écrit par deux anciens employés, Bob Hearn et Scott Holdaway. Ce programme réunit dans une seule fenêtre un traitement de texte, un module de dessin, un module de peinture, un tableur, une base de données et un module de communication. Il sort en octobre 1991 sous le nom de ClarisWorks. MacDraw Pro paraît la même année.</p>
+            <p class="body">Dans ClarisWorks, le dessin n’est donc pas un logiciel à part : c’est un module parmi six. On passe d’un type de document à un autre sans changer de programme. ClarisImpact réunira lui aussi plusieurs usages dans un seul logiciel, mais ce sera un logiciel distinct.</p>
           </article>
         </div>
 
-        <!-- 3.4 Narration principale seule -->
-        <div class="beat" data-narration="Suite du récit.">
+        <!-- Exercice 3 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="3" data-title="Un seul document" data-shapes="texte, disque ou rectangle" data-time="1 min">
+          <p class="exercise-slot__task">dans le fichier fourni, écrire son prénom avec l’outil texte, puis l’entourer d’une forme (disque ou rectangle) et lui donner une couleur de fond. Dans ClarisWorks, texte et dessin pouvaient déjà se mêler sur une même page.</p>
+        </section>
+
+        <!-- Bloc 4 · 1993 : ClarisImpact et ClarisDraw -->
+        <div class="beat" data-title="1993 : ClarisImpact et ClarisDraw" data-audio-start="164">
           <article class="main reveal">
-            <p class="body">
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-              officia deserunt mollit anim id est laborum. Sed ut perspiciatis
-              unde omnis iste natus error sit voluptatem accusantium doloremque
-              laudantium.
-            </p>
+            <p class="caption caption--block">Bloc 4</p>
+            <h3 class="heading">1993 : ClarisImpact et ClarisDraw</h3>
+            <p class="body">En août 1993, Claris annonce deux nouveaux logiciels, ClarisDraw et ClarisImpact. Tous deux reposent sur un nouveau moteur graphique. ClarisDraw remplace MacDraw pour le dessin courant. ClarisImpact s’adresse à des utilisateurs professionnels qui réalisent des schémas et des diagrammes. Le prix public suggéré est de 399 dollars pour chacun.</p>
+            <p class="body">ClarisImpact n’est ni un module de ClarisWorks, ni une nouvelle version de son module de dessin. C’est un logiciel distinct. Les fonctions de dessin de ClarisWorks et celles de ClarisImpact sont voisines, mais reposent sur deux moteurs différents. À l’époque, le bulletin TidBITS note que les deux nouveaux logiciels reprennent des idées déjà présentes dans IntelliDraw, un logiciel de dessin de la société Aldus : le dimensionnement et l’alignement automatiques des objets.</p>
           </article>
         </div>
 
-        <!-- 3.5 Anecdote à droite (citation de Nonno) -->
-        <div
-          class="beat beat--anecdote beat--right"
-          data-narration="Anecdote de Nonno : les organigrammes."
-        >
+        <!-- Exercice 4 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="4" data-title="Un organigramme" data-shapes="rectangles, lignes, texte" data-time="2 min">
+          <p class="exercise-slot__task">ClarisImpact était pensé pour les schémas. Avec trois ou quatre rectangles et des lignes droites, dessiner l’organigramme d’une équipe imaginaire (une personne en haut, deux en dessous) et écrire un prénom dans chaque case.</p>
+        </section>
+
+        <!-- Bloc 5 · Ce que savait faire ClarisImpact -->
+        <div class="beat" data-title="Ce que savait faire ClarisImpact" data-audio-start="224">
           <article class="main reveal">
-            <h3 class="heading">Un logiciel d’organigrammes</h3>
-            <p class="body">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            </p>
+            <p class="caption caption--block">Bloc 5</p>
+            <h3 class="heading">Ce que savait faire ClarisImpact</h3>
+            <p class="body">ClarisImpact distingue trois types de documents : le rapport, le dessin et la présentation. Le rapport fonctionne comme un traitement de texte, avec des colonnes et une mise en page. Le dessin offre un espace de travail proche de celui de MacDraw, où l’on place les objets avec précision ; il convient aux schémas qui dépassent une page, comme les organigrammes et les plannings de projet. La présentation est une suite de diapositives bâties sur un modèle, pour les projections et les transparents.</p>
+            <p class="body">Quel que soit le type de document, la même palette d’outils et la même barre d’attributs restent à l’écran. Dans la palette, on choisit un modèle graphique : organigramme, ordinogramme, planning de projet, calendrier, plan, tableau de données ou graphique de données. On trace un cadre dans la page, et le modèle apparaît, prêt à servir. Dans le modèle d’organigramme, on remplit les cases d’une hiérarchie et on l’agrandit avec des boutons. Dans le planning, modifier une tâche recalcule celles qui en dépendent. Le logiciel est aussi livré avec plus de 3 000 images prêtes à l’emploi, les cliparts.</p>
           </article>
+        </div>
+
+        <!-- Exercice 5 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="5" data-title="Un planning" data-shapes="rectangles allongés" data-time="2 min">
+          <p class="exercise-slot__task">avec trois rectangles allongés, posés l’un sous l’autre et légèrement décalés, dessiner le planning d’un projet de trois tâches. Puis déplacer la deuxième barre. Dans ClarisImpact, la suivante se serait déplacée toute seule ; ici, il faut la déplacer soi-même.</p>
+        </section>
+
+        <!-- Bloc 6 · Pour qui, pour quoi -->
+        <div class="beat" data-title="Pour qui, pour quoi" data-audio-start="315">
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 6</p>
+            <h3 class="heading">Pour qui, pour quoi</h3>
+            <p class="body">Les textes de l’époque décrivent un usage surtout professionnel. Dans le South China Morning Post du 18 octobre 1994, ClarisImpact est présenté comme un logiciel de graphiques d’entreprise qui doit rendre la création de présentations moins difficile et moins longue pour des cadres, des dirigeants et du personnel administratif sans formation en graphisme. L’article ajoute que le logiciel réunit trois opérations jusque-là séparées : créer, modifier et communiquer des graphiques.</p>
+            <p class="body">Les documents visés sont des rapports imprimés, des diapositives, des transparents et des présentations pilotées par ordinateur. Les sources consultées ne mentionnent aucun format d’échange universel, comme le PDF ou la page web. Pour ouvrir un fichier ClarisImpact, il faut le logiciel. ClarisImpact sert donc à préparer ce que l’on montre en réunion ou ce que l’on imprime.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 6 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="6" data-title="Une diapositive" data-shapes="texte, disque, rectangle, ligne" data-time="2 min">
+          <p class="exercise-slot__task">écrire un titre avec l’outil texte, puis illustrer une idée de son choix avec deux ou trois formes de base (par exemple un disque, un rectangle et une ligne). Aucun thème n’est imposé : c’est une diapositive pour soi.</p>
+        </section>
+
+        <!-- Bloc 7 · ClarisImpact 2.0 et son interface -->
+        <div class="beat beat--anecdote beat--right" data-title="ClarisImpact 2.0 et son interface" data-audio-start="379">
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 7</p>
+            <h3 class="heading">ClarisImpact 2.0 et son interface</h3>
+            <p class="body">La version 2.0 paraît en 1995. Pour la présentation, elle ajoute un plan intégré, une « table lumineuse » qui permet de réarranger rapidement les diapositives, et plus de cinquante effets de transition. Elle ajoute aussi DataDraw, qui crée des graphiques à partir de données séparées par des tabulations ou des virgules. La presse donne un exemple : à partir des fiches d’une base de données du personnel, ClarisImpact peut produire un organigramme. Le logiciel propose six familles de styles. Selon sa description, chaque style est réglé pour s’imprimer aussi bien en noir et blanc qu’en couleur, et change l’allure d’un schéma ou d’un graphique en un clic.</p>
+            <p class="body">C’est cette version 2.0 que montre ce site, telle qu’elle s’affichait sous System 7.5.3, un système de 1996. En haut de l’écran, une barre de menus propose File, Edit, View, Layout, Arrange, Text et Window. Une palette d’outils occupe le bord gauche. Au-dessus de la page, une barre d’attributs regroupe des réglages comme la couleur, le motif et le style du texte. Le titre de la fenêtre indique le type du document : ici, « Drawing ».</p>
+          </article>
+          <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
           <aside class="side reveal">
-            <p class="caption">// narration secondaire · anecdote</p>
-            <blockquote class="anecdote">
-              « Moi, je dessinais déjà mes organigrammes là-dessus. » — Nonno
-            </blockquote>
+            <p class="caption">// narration secondaire · anecdote à venir</p>
+            <div class="ph-image" role="img" aria-label="Image à venir"></div>
           </aside>
         </div>
+
+        <!-- Exercice 7 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="7" data-title="Une forme, plusieurs allures" data-shapes="disque (couleur, motif, trait)" data-time="1–2 min">
+          <p class="exercise-slot__task">placer un disque dans la page, le dupliquer trois fois, puis donner à chaque copie une allure différente (couleur de fond, motif, épaisseur du trait). C’est, à la main, ce que les familles de styles faisaient en un clic.</p>
+        </section>
+
+        <!-- Bloc 8 · Après Claris -->
+        <div class="beat" data-title="Après Claris" data-audio-start="472">
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 8</p>
+            <h3 class="heading">Après Claris</h3>
+            <p class="body">À la fin de 1996, l’équipe qui avait écrit ClarisWorks quitte Claris et fonde une société, Gobe Software. En 1997, Claris concentre ses efforts sur un seul produit, FileMaker. Les autres produits sont mis en attente, sans nouvelle version. À la fin de 1997 ou au début de 1998, selon les sources, Claris Corporation devient FileMaker Inc. ClarisWorks revient chez Apple et prend le nom d’AppleWorks.</p>
+            <p class="body">ClarisImpact ne figure pas dans cette liste : les sources consultées ne donnent pas de date d’arrêt. La dernière version connue est la 2.0, de 1995. Le nom de l’entreprise, lui, revient en 2019, quand FileMaker Inc. reprend le nom de Claris. Il reste donc de cette histoire un nom, qui est revenu, et un logiciel dont on ne connaît plus de suite après 1995. Le chapitre suivant remonte à la naissance de Claris : qui l’a fondée, pourquoi, et quels logiciels ont suivi.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 8 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="8" data-title="Une frise du temps" data-shapes="ligne, disques, texte" data-time="2 min">
+          <p class="exercise-slot__task">tracer une ligne droite horizontale, y placer quatre disques et écrire sous chacun une date et un mot : 1984 « Macintosh », 1987 « Claris », 1993 « ClarisImpact », 2019 « Claris ». On peut ajouter une date personnelle.</p>
+        </section>
       </section>
 
       <!-- ==========================================================
-           5. TRANSITION — vers le chapitre 1b (dégradé « Crépuscule »)
+           4. CHAPITRE 1B — Qui a créé Claris ?
+           Rythme : un bloc de narration principale (640 px, au centre), suivi
+           de son exercice optionnel. Colonne secondaire (280 px) réservée
+           aux anecdotes de certains blocs.
            ========================================================== -->
-      <section class="next" data-chapter="Chapitre 1b" data-audio-start="200">
-        <p class="caption">Chapitre 1b</p>
-        <h2 class="title">À suivre</h2>
-        <p class="lead">Portrait de son créateur (éventuel).</p>
+      <section
+        class="chapter"
+        data-chapter="Chapitre 1b · Qui a créé Claris ?"
+        data-audio-start="546"
+      >
+
+        <!-- Bloc 9 · Trois fondateurs -->
+        <div class="beat" data-title="Trois fondateurs" data-audio-start="546">
+          <article class="main reveal">
+            <p class="caption">Chapitre 1b</p>
+            <h2 class="title">Chapitre 1b · Qui a créé Claris ?</h2>
+            <p class="caption caption--block">Bloc 9</p>
+            <h3 class="heading">Trois fondateurs</h3>
+            <p class="body">Le chapitre précédent a montré ce que faisait ClarisImpact. Celui-ci remonte à l’entreprise qui l’a publié. Claris naît en 1987. Selon l’encyclopédie en ligne Wikipédia, elle a trois fondateurs : Bill Campbell, Randy Komisar et Yogen Dalal. Les sources consultées sont inégales : elles donnent peu de détails sur le rôle exact de chacun chez Claris. Ce qui suit se limite à ce qu’elles établissent.</p>
+            <p class="body">Bill Campbell, né en 1940 et mort en 2016, dirige la filiale. Il a travaillé dans une agence de publicité, puis chez Kodak, où il a fini par diriger l’activité européenne du film photographique. John Sculley, alors à la tête d’Apple, l’engage. Campbell devient vice-président du marketing d’Apple, puis dirige la division de logiciels qui devient Claris. Il dirigera ensuite GO Corporation, une société de systèmes pour tablettes, puis Intuit, de 1994 à 1998. À partir de 1997, il siège au conseil d’administration d’Apple.</p>
+            <p class="body">Randy Komisar commence sa carrière comme avocat, dans la région de Boston. Il s’occupe des aspects juridiques du rachat de Pixar par Steve Jobs, puis entre chez Apple, où il travaille à un projet de licence du système du Macintosh pour Apollo Computer. Selon Wikipédia, c’est Bill Campbell qui lui propose de cofonder Claris, où il mène plusieurs rachats. Sa carrière comprend aussi les postes de directeur financier de GO Corp, de directeur général de LucasArts Entertainment et de Crystal Dynamics. Depuis 2005, il conseille des investissements chez Kleiner Perkins.</p>
+            <p class="body">Yogen Dalal, ingénieur originaire d’Inde, arrive à Stanford en 1972 pour préparer un doctorat en génie électrique. Il y devient assistant de recherche de Vint Cerf et participe, en 1973 et 1974, à la première spécification du protocole TCP, l’une des bases d’Internet. Il travaille ensuite chez Xerox PARC à partir de 1977, puis chez Metaphor Computer Systems à partir de 1982. Après Metaphor, il cofonde Claris. Il y est vice-président de l’ingénierie, d’après Bob Hearn, l’un des auteurs de ClarisWorks.</p>
+            <p class="body">Le récit de Hearn éclaire son rôle. En avril 1989, Hearn et Scott Holdaway quittent Claris pour écrire leur propre logiciel. Presque tout le monde, chez Claris, les croit fous : selon Hearn, Yogen Dalal est la seule exception. Claris leur remet du matériel en échange d’un droit de premier refus. C’est ce programme que Claris achète en 1990 : ClarisWorks. Ces trois noms ne résument pas Claris : comme tout éditeur de logiciels, elle repose sur des équipes entières. Mais ce sont ceux que les sources retiennent pour sa création.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 9 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="9" data-title="Un portrait" data-shapes="disque, rectangle, ligne" data-time="3 min" data-model="photo" data-model-label="Photo d’un fondateur (à fournir, libre de droits)" data-note="une photo libre de droits (par exemple sur Wikimedia Commons), dont il faut vérifier la licence.">
+          <p class="exercise-slot__task">la photo de l’un des trois fondateurs est affichée à gauche de l’interface. À droite, dans le fichier fourni, reproduire son apparence avec quelques formes de base (un disque pour la tête, un rectangle pour les épaules, une ligne droite pour la bouche, etc.). Le résultat n’a pas besoin d’être ressemblant.</p>
+        </section>
+
+        <!-- Bloc 10 · Pourquoi créer Claris ? -->
+        <div class="beat beat--anecdote beat--left" data-title="Pourquoi créer Claris ?" data-audio-start="752">
+          <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
+          <aside class="side reveal">
+            <p class="caption">// narration secondaire · anecdote à venir</p>
+            <div class="ph-image" role="img" aria-label="Image à venir"></div>
+          </aside>
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 10</p>
+            <h3 class="heading">Pourquoi créer Claris ?</h3>
+            <p class="body">Les sources donnent d’abord les raisons d’Apple. Quand le Macintosh sort, en 1984, Apple le livre avec MacWrite et MacPaint, pour qu’un utilisateur puisse travailler dès la sortie de la boîte. Des développeurs indépendants se plaignent : ces deux programmes suffisent à beaucoup de gens, et il y a donc peu de raisons d’acheter mieux. Apple décide de les laisser « dépérir », pour que ces développeurs aient le temps d’écrire de bons remplaçants.</p>
+            <p class="body">Cela ne se passe pas comme prévu. Les utilisateurs se plaignent de l’absence de mises à jour, et les développeurs se plaignent de toute mise à jour possible. Apple conclut que la seule solution est de confier ces programmes à une entreprise qu’elle crée elle-même. Claris naît pour séparer les activités de logiciels d’Apple de ses activités de matériel et de système d’exploitation. Le 29 avril 1987, le New York Times titre : « Apple to Spin Off Software Business ».</p>
+            <p class="body">Du côté des fondateurs, les sources sont plus brèves. Pour Randy Komisar, elles disent seulement qu’il accepte de cofonder Claris après le refus du conseil d’administration d’Apple de concéder une licence du système du Macintosh. Pour Bill Campbell et Yogen Dalal, aucune raison personnelle n’a été trouvée. Une ambition de la direction est en revanche documentée : Claris annonce plus tard son intention d’entrer en Bourse. En 1990, Apple refuse et décide de garder Claris comme filiale. Le président de l’entreprise part peu après, et la plupart des autres dirigeants le suivent dans l’année. Selon la fiche de Bill Campbell, c’est parce que John Sculley a refusé de faire de Claris une société indépendante : Campbell et une grande partie de la direction partent.</p>
+            <p class="body">D’après les sources consultées, Claris naît donc d’une décision d’Apple. Les motifs personnels de ses fondateurs, eux, sont peu documentés.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 10 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="10" data-title="Une séparation" data-shapes="rectangles, ligne, flèche, texte" data-time="2 min">
+          <p class="exercise-slot__task">tracer un grand rectangle intitulé « Apple », puis le couper en deux avec une ligne droite : « matériel » d’un côté, « logiciels » de l’autre. Dessiner à côté un second rectangle intitulé « Claris » et le relier à la partie « logiciels » par une flèche.</p>
+        </section>
+
+        <!-- Bloc 11 · Les logiciels qui ont suivi -->
+        <div class="beat" data-title="Les logiciels qui ont suivi" data-audio-start="902">
+          <article class="main reveal">
+            <p class="caption caption--block">Bloc 11</p>
+            <h3 class="heading">Les logiciels qui ont suivi</h3>
+            <p class="body">Claris démarre avec cinq logiciels, pour environ 50 millions de dollars de chiffre d’affaires. Elle hérite notamment de MacWrite, MacPaint, MacDraw, MacProject et AppleWorks, le logiciel à succès de l’Apple II. Au début, ces logiciels sont peu renouvelés : les mises à jour se limitent souvent à les faire fonctionner avec les nouvelles versions du système. À la fin des années 1980, Claris lance un grand effort de mise à jour, avec une interface plus moderne, commune à plusieurs logiciels et inspirée de FileMaker. Il en résulte la série « Pro » : MacProject Pro, MacDraw Pro, MacWrite Pro et FileMaker Pro, publiée en plusieurs fois sur environ deux ans.</p>
+            <p class="body">Claris achète aussi des logiciels à d’autres. En 1988, elle rachète FileMaker à Nashoba Systems et en sort une version rebaptisée FileMaker II, qui devient son premier grand succès. La même année, elle publie Claris CAD, un logiciel de dessin technique en deux dimensions. Elle rachète aussi le tableur Wingz, rebaptisé Claris Resolve. Apple lui confie en outre HyperCard et la distribution du système du Macintosh, qui lui est vite retirée.</p>
+            <p class="body">Viennent ensuite les logiciels de ce récit : ClarisWorks en 1991, puis ClarisDraw et ClarisImpact en 1993. En 1995, Claris publie Claris Home Page, un éditeur de pages web, et sa gamme compte aussi Claris Emailer et Claris Organizer. ClarisImpact s’inscrit ainsi dans une gamme née de l’héritage d’Apple, élargie par des rachats, entre ClarisWorks et Claris Home Page.</p>
+          </article>
+        </div>
+
+        <!-- Exercice 11 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
+        <div class="threshold" aria-hidden="true"></div>
+        <section class="exercise-slot" data-exercise data-n="11" data-title="Une étagère de logiciels" data-shapes="rectangles, texte" data-time="2 min">
+          <p class="exercise-slot__task">aligner cinq rectangles verticaux, comme des boîtes de logiciels, écrire sur chacun le nom d’un logiciel de Claris (MacWrite, MacPaint, FileMaker, ClarisWorks, ClarisImpact) et donner à chacun une couleur différente.</p>
+        </section>
       </section>
     </main>
 
     <!-- ============================================================
-         6. PIED DE PAGE — fond « Nuit »
+         5. PIED DE PAGE — fond « Nuit »
          ============================================================ -->
     <footer class="ux-footer">
       <p>Claris’Impact · test d’interface · sans audio réel</p>
     </footer>
 
     <!-- ============================================================
-         7. LECTEUR AUDIO — fixé en bas. Sans fichier : la durée est simulée
+         6. LECTEUR AUDIO — fixé en bas. Sans fichier : la durée est simulée
          et suit le scroll. Avec fichier : renseigner data-src (voir tstUXI.js).
          ============================================================ -->
-    <section class="player" aria-label="Narration audio" data-player data-src="" data-duration="240">
+    <section class="player" aria-label="Narration audio" data-player data-src="" data-duration="1022">
       <audio class="player__audio" preload="none"></audio>
 
       <div class="player__controls">
@@ -242,7 +313,7 @@
         />
       </div>
 
-      <p class="player__time"><span data-player-current>0:00</span> / <span data-player-total>4:00</span></p>
+      <p class="player__time"><span data-player-current>0:00</span> / <span data-player-total>17:02</span></p>
 
       <div class="player__options">
         <button type="button" class="player__btn" data-player-mute aria-label="Couper le son" aria-pressed="false">🔊</button>
@@ -253,6 +324,60 @@
       <!-- Transcription du passage en cours (accessibilité) -->
       <p class="player__transcript" hidden data-player-transcript-box></p>
     </section>
+
+    <!-- ============================================================
+         7. MODÈLE D'EXERCICE — cloné par tstUXI.js dans chaque
+         .exercise-slot (11 exercices du fichier narration-principale_ch1-1b.md).
+         Les textes viennent des attributs data-* et de la consigne du slot.
+         ============================================================ -->
+    <template id="exercise-template">
+      <div class="exercise" data-mode="retro">
+        <div class="retro-window">
+          <!-- Barre de menus (20 px) -->
+          <ul class="retro-menubar" aria-hidden="true">
+            <li class="retro-menubar__apple"></li>
+            <li>File</li>
+            <li>Edit</li>
+            <li>View</li>
+            <li>Layout</li>
+            <li>Arrange</li>
+            <li class="retro-menubar__clock">11:25 AM</li>
+          </ul>
+          <!-- Barre de titre -->
+          <div class="retro-titlebar">
+            <span class="retro-titlebar__box"></span>
+            <span class="retro-titlebar__name">Untitled 1 – Drawing</span>
+          </div>
+          <!-- Zone de travail : consigne, modèle éventuel, cadre de travail, palette -->
+          <div class="retro-canvas">
+            <p class="retro-canvas__step" data-slot="step"></p>
+            <h3 class="retro-canvas__task" data-slot="title"></h3>
+            <p class="retro-canvas__text" data-slot="task"></p>
+            <div class="retro-canvas__frames">
+              <div class="retro-frame retro-frame--model" data-slot="model" role="img" hidden></div>
+              <div class="retro-frame retro-frame--work" data-drop-zone></div>
+            </div>
+            <!-- Palette flottante : les formes de base fournies -->
+            <div class="retro-palette" role="toolbar" aria-label="Formes de base">
+              <button type="button" class="retro-tool" data-tool="disc" aria-label="Disque">◯</button>
+              <button type="button" class="retro-tool" data-tool="rect" aria-label="Rectangle">▭</button>
+              <button type="button" class="retro-tool" data-tool="line" aria-label="Ligne droite">╲</button>
+              <button type="button" class="retro-tool" data-tool="text" aria-label="Texte">A</button>
+            </div>
+            <p class="retro-statusbar" data-slot="meta"></p>
+          </div>
+        </div>
+        <!-- Bouton pour passer l'exercice (jaune, déborde de la fenêtre) -->
+        <button type="button" class="skip" data-skip>skip l’exercice</button>
+        <!-- Note de production (ressource à fournir) -->
+        <p class="exercise__note" data-slot="note" hidden></p>
+      </div>
+      <!-- Remplace l'exercice une fois passé -->
+      <p class="exercise-skipped" hidden>
+        Exercice <span data-slot="n"></span> passé.
+        <button type="button" class="link" data-unskip>Le rouvrir</button>
+      </p>
+    </template>
 
     <script src="js/tstUXI.js" type="module"></script>
   </body>

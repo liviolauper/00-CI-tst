@@ -9,7 +9,7 @@
 //   5. Chapitre : colonnes, blocs, zoning principal / secondaire
 //   6. Seuil Neo → Rétro (dissolution tramée)
 //   7. Exercice : fenêtre System 7.5.3
-//   8. Transition et pied de page
+//   8. Pied de page
 //   9. Lecteur audio
 //  10. Apparitions au scroll, responsive, mouvement réduit
 // ==========================================================================
@@ -162,6 +162,9 @@
     line-height: 1.4;
     text-transform: uppercase;
     color: var(--text-secondary);
+  }
+  .caption--block {
+    margin-top: var(--space-lg);
   }
   .title {
     font-family: var(--font-display);
@@ -325,7 +328,7 @@
   display: grid;
   gap: var(--gap);
   grid-template-columns: var(--col-side) var(--col-main) var(--col-side);
-  margin-bottom: var(--space-5xl);
+  margin-bottom: var(--space-4xl);
 
   .main {
     grid-column: 2;
@@ -381,7 +384,7 @@
 // ---------------------------------------------------------------------------
 .threshold {
   background: var(--grad-aurore);
-  height: 240px;
+  height: 160px;
   margin: 0 calc(var(--page-margin) * -1);
   position: relative;
 
@@ -404,7 +407,7 @@
 .exercise {
   background: var(--retro-platinum);
   margin: 0 calc(var(--page-margin) * -1);
-  padding: var(--space-4xl) var(--page-margin);
+  padding: var(--space-3xl) var(--page-margin) var(--space-4xl);
   position: relative;
 
   // Le bouton « skip » déborde de la fenêtre, comme sur le zoning
@@ -434,9 +437,23 @@
 
 .exercise-skipped {
   color: var(--text-secondary);
-  margin: 0 auto var(--space-5xl);
+  margin: 0 auto var(--space-4xl);
   max-width: var(--col-main);
   text-align: center;
+}
+
+// Note de production sous la fenêtre (ressource à fournir)
+.exercise__note {
+  color: var(--text-secondary);
+  font-family: var(--font-text);
+  font-size: 15px;
+  margin: var(--space-md) auto 0;
+  max-width: var(--col-main);
+}
+
+// Le seuil qui précède un exercice replié disparaît avec lui
+.threshold:has(+ .exercise-slot .exercise.is-skipped) {
+  display: none;
 }
 
 .retro-window {
@@ -505,6 +522,8 @@
   background:
     radial-gradient(circle, var(--retro-grey-dark) 1px, transparent 1.5px) 0 0 / 32px 32px,
     var(--retro-white);
+  display: flex;
+  flex-direction: column;
   height: calc(100% - 40px);
   padding: var(--space-lg);
   position: relative;
@@ -516,24 +535,49 @@
     font-size: 26px;
     font-weight: 700;
     line-height: 1.2;
-    margin: var(--space-xs) 0 var(--space-lg);
+    margin: var(--space-xs) 0 var(--space-sm);
+  }
+  &__text {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: var(--space-md);
+    padding-left: 64px; // aligné sur les cadres (la palette occupe la marge)
   }
   &__frames {
     display: grid;
+    flex: 1;
     gap: var(--space-lg);
     grid-template-columns: 1fr 1fr;
+    min-height: 0;
     padding-left: 64px; // place pour la palette
+
+    &--solo {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
+// Ligne d'état en bas de la fenêtre : formes fournies, durée indicative
+.retro-statusbar {
+  font-size: 12px;
+  margin-top: var(--space-sm);
+  padding-left: 64px;
+}
+
 .retro-frame {
-  aspect-ratio: 4 / 3;
   background: var(--retro-white);
   border: var(--border-width-strong) solid var(--retro-black);
+  min-height: 0;
 
-  // Logo modèle (maquette : dégradé Aurore + forme)
-  &--model {
+  // Modèle à reproduire (maquettes : logo = dégradé Aurore, photo = silhouette)
+  &--model[data-model="logo"] {
     background: var(--grad-aurore);
+  }
+  &--model[data-model="photo"] {
+    background:
+      radial-gradient(circle at 50% 38%, var(--retro-grey-dark) 0 18%, transparent 19%),
+      radial-gradient(ellipse at 50% 100%, var(--retro-grey-dark) 0 42%, transparent 43%),
+      var(--retro-platinum);
   }
   // Zone de dépôt : retour visuel quand un outil est choisi (JS)
   &--work.is-armed {
@@ -550,7 +594,7 @@
   left: var(--space-lg);
   padding: 2px;
   position: absolute;
-  top: 130px;
+  top: 150px;
   width: 52px;
 }
 
@@ -568,16 +612,8 @@
 }
 
 // ---------------------------------------------------------------------------
-// 8. TRANSITION (vers 1b) ET PIED DE PAGE (« Nuit »)
+// 8. PIED DE PAGE (« Nuit »)
 // ---------------------------------------------------------------------------
-.next {
-  background: var(--grad-crepuscule);
-  border-radius: var(--radius-card);
-  margin: 0 var(--page-margin) var(--space-5xl);
-  padding: var(--space-5xl) var(--space-2xl);
-  text-align: center;
-}
-
 .ux-footer {
   background: var(--grad-nuit);
   color: var(--text-inverse);
