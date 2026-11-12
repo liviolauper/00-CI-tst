@@ -13,11 +13,22 @@ export async function resetPersistentDisk(disk: EmulatorDiskDef) {
     const spec = (await disk.generatedSpec()).default;
     const opfs = await navigator.storage.getDirectory();
     for (const name of [dirtyChunksFileName(spec), dataFileName(spec)]) {
-        try {
-            await opfs.removeEntry(name);
-        } catch (err) {
-            if (!(err instanceof DOMException && err.name === "NotFoundError")) {
-                throw err;
+        // Le worker d'une page précédente peut encore tenir le fichier : on réessaie.
+        for (let attempt = 0; ; attempt++) {
+            try {
+                await opfs.removeEntry(name);
+                break;
+            } catch (err) {
+                if (err instanceof DOMException && err.name === "NotFoundError") {
+                    break;
+                }
+                const locked =
+                    err instanceof DOMException &&
+                    err.name === "NoModificationAllowedError";
+                if (!locked || attempt >= 20) {
+                    throw err;
+                }
+                await new Promise(resolve => setTimeout(resolve, 500));
             }
         }
     }

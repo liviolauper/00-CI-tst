@@ -8,13 +8,16 @@ et les binaires WebAssembly.
 ## Fichiers modifiés par rapport à l'original
 
 - `src/emulator/ui/ui.ts` : service worker enregistré depuis `BASE_URL`, URL de base
-  des chunks de disque dérivée de `BASE_URL` (en-tête de fichier mis à jour).
+  des chunks de disque dérivée de `BASE_URL` (en-tête de fichier mis à jour) ;
+  passerelle de presse-papiers retirée (lecture au collage, écriture depuis l'invité).
 - `src/emulator/ui/config.ts` : un disque persistant peut être le disque de démarrage.
+- `src/Data/BasiliskIIPrefs.txt` : dossier partagé (`extfs /Shared/`) retiré.
 - Remplacés par des versions réduites : `src/emulator/ui/emulators.ts`,
   `src/emulator/worker/emulators.ts` (Basilisk II seul), `src/emulator/ui/extractor.ts`
   (stub), `src/defs/machines.ts` (Quadra 650 seul), `src/defs/disks.ts`.
-- Ajoutés : `src/main.ts`, `src/dev-tools.ts`, `src/defs/system-disk.ts`,
-  `scripts/chunk_disk.py`, `scripts/prune_dist.py`, `vite.config.ts`, `index.html`.
+- Ajoutés : `src/main.ts`, `src/kiosk.ts`, `src/kiosk-signatures.ts`, `src/dev-tools.ts`,
+  `src/defs/system-disk.ts`, `scripts/chunk_disk.py`, `scripts/prune_dist.py`,
+  `vite.config.ts`, `index.html`.
 - Non repris : tout le reste d'Infinite Mac (appli React, Worker Cloudflare,
   Infinite HD, bibliothèque, CD-ROMs, réseau, autres émulateurs).
 

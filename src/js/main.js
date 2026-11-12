@@ -20,3 +20,23 @@ document.querySelectorAll("iframe[data-src]").forEach((frame) => {
   );
   observer.observe(frame);
 });
+
+// Bouton « Réinitialiser » : recharge l'iframe, donc l'émulateur redémarre sur un
+// disque neuf (ClarisImpact sur un Drawing vierge). Rien n'est conservé entre deux
+// chargements.
+document.querySelectorAll(".emu__reset").forEach((button) => {
+  const frame = button.closest(".emu")?.querySelector("iframe");
+  if (!frame) {
+    return;
+  }
+  button.addEventListener("click", () => {
+    if (frame.dataset.src) {
+      return; // pas encore chargée : rien à réinitialiser
+    }
+    try {
+      frame.contentWindow.location.reload();
+    } catch {
+      frame.src = frame.src; // page de l'iframe d'une autre origine
+    }
+  });
+});

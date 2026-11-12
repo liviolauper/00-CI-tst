@@ -12,3 +12,13 @@
   border: 0;
   background: #000;
 }
+
+.emu__actions {
+  margin: 0.75rem 0 0;
+}
+
+.emu__reset {
+  font: inherit;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
