@@ -2,7 +2,7 @@
 
 Émulateur **auto-hébergé** : Basilisk II compilé en WebAssembly, dérivé d'[Infinite Mac](https://github.com/mihaip/infinite-mac) (Apache-2.0, voir `NOTICE.md`). Aucun serveur d'émulation : tout tourne dans le navigateur du visiteur, le serveur ne sert que des fichiers statiques.
 
-Au chargement de la page, System 7.5.3 démarre (≈ 5 s) et ClarisImpact 2.0 s'ouvre tout seul sur une page **« Untitled 1 – Drawing »** vierge (le document est dans `System Folder › Startup Items`). L'écran reste noir (« Démarrage de System 7.5.3… ») jusqu'à ce que la fenêtre soit agrandie à la taille de l'écran : ≈ 18 s au total. Écran 640×480. Le visiteur est **verrouillé dans ClarisImpact** (voir plus bas) ; rien n'est conservé d'un chargement à l'autre.
+Au chargement de la page, System 7.5.3 démarre (≈ 5 s) et ClarisImpact 2.0 s'ouvre tout seul sur une page **« Untitled 1 – Drawing »** vierge (le document est dans `System Folder › Startup Items`). Écran 640×480. Le verrouillage « ClarisImpact seulement » est désactivé (voir plus bas) ; rien n'est conservé d'un chargement à l'autre.
 
 ## Lancer
 
@@ -17,7 +17,7 @@ npm run preview    # http://127.0.0.1:5175/  (sert dist/ à la racine)
 
 | Chemin | Rôle |
 |---|---|
-| `src/main.ts` | Page : crée l'`Emulator` (640×480, Quadra 650, disque kiosque), branche le verrouillage |
+| `src/main.ts` | Page : crée l'`Emulator` (640×480, Quadra 650, disque kiosque), branche le verrouillage (désactivé) |
 | `src/kiosk.ts` | Verrouillage : garde-fous souris/clavier, surveillance du Finder, agrandissement de la fenêtre au démarrage |
 | `src/kiosk-signatures.ts` | Empreinte du titre « Special » du Finder (référence de la surveillance) |
 | `src/defs/system-disk.ts` | Définition des disques (System 7.5.3 d'origine, disque kiosque) |
@@ -28,7 +28,11 @@ npm run preview    # http://127.0.0.1:5175/  (sert dist/ à la racine)
 
 ## Verrouillage « ClarisImpact seulement » (niveau 1)
 
-Actif partout sauf en maintenance (voir plus bas). Code : `src/kiosk.ts`.
+**Désactivé.** Aucun des points ci-dessous n'est actif ; le dossier partagé et le presse-papiers sont rétablis, le bouton « Réinitialiser » est masqué. Le visiteur peut quitter ClarisImpact et utiliser le Finder.
+
+Pour réactiver : `KIOSK_ENABLED = true` (`src/main.ts`), retirer `hidden` du bouton (`../src/index.html`), et pour couper les sorties de l'invité reprendre `src/emulator/ui/ui.ts` et `src/Data/BasiliskIIPrefs.txt` du commit `ad2c8de`.
+
+Description du verrouillage, une fois actif (code : `src/kiosk.ts`) :
 
 - **Menus** : appuyer sur le menu Apple (haut gauche) ou sur aide / Application (haut droite) est ignoré ; faire glisser un menu vers ces zones aussi.
 - **Quit** : `Cmd+Q` et `Cmd+Option+Échap` bloqués ; relâcher le bouton sur la ligne « Quit » du menu File est ignoré (le menu se referme sans choix).
@@ -81,6 +85,6 @@ Le starter Parcel (dossier parent) embarque l'émulateur par une iframe de **mê
 
 ## État et reste à faire
 
-- Fait : démarrage, ClarisImpact sur Drawing vierge en pleine fenêtre, verrouillage niveau 1 (menus, Quit, Cmd+Q, retour au Finder → relance, bouton Réinitialiser), build de production testé, intégration en iframe dans l'index du starter (dev et build servis avec COOP/COEP : page et iframe isolées).
+- Fait : démarrage, ClarisImpact sur Drawing vierge en pleine fenêtre, verrouillage niveau 1 (codé, actuellement désactivé), build de production testé, intégration en iframe dans l'index du starter (dev et build servis avec COOP/COEP : page et iframe isolées).
 - À faire : intégration dans la vraie page scrollytelling (déclenchement au défilement, pause hors écran), en-têtes COOP/COEP sur l'hébergeur final.
 - À vérifier dans Chrome : l'enregistrement du service worker a échoué dans le navigateur intégré de l'outil de développement (non bloquant : il ne sert qu'à la mise en cache).

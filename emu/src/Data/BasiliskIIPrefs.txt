@@ -1,3 +1,4 @@
+extfs /Shared/
 seriala
 serialb
 ether js

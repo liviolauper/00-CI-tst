@@ -949,8 +949,16 @@ export class Emulator {
         if (adbKeyCode !== undefined) {
             this.#downKeyCodes.add(code);
 
-            // (Modifié : la lecture du presse-papiers du visiteur au collage
-            // est retirée ; rien ne passe de l'hôte à l'invité, voir NOTICE.md.)
+            // If this is a paste operation, send the updated clipboard contents
+            // to the emulator so that it can be used when executing the paste.
+            // Ideally we would watch for a clipboardchange event, but that's not
+            // supported broadly (see https://crbug.com/933608).
+            if (code === "KeyV" && (event.metaKey || event.ctrlKey)) {
+                navigator.clipboard.readText().then(
+                    text => this.#clipboard.setClipboardText(text),
+                    error => console.error("Could not read clipboard", error)
+                );
+            }
             this.#input.handleInput({
                 type: "keydown",
                 keyCode: adbKeyCode,
@@ -1142,8 +1150,15 @@ export class Emulator {
         } else if (e.data.type === "emulator_stats") {
             this.#delegate?.emulatorStatsDidChange?.(this, e.data.stats);
         } else if (e.data.type === "emulator_set_clipboard_text") {
-            // (Modifié : l'écriture dans le presse-papiers du visiteur est
-            // retirée ; rien ne sort de l'invité vers l'hôte, voir NOTICE.md.)
+            const {text} = e.data;
+            navigator.clipboard.writeText(text).then(
+                () => {
+                    // Success
+                },
+                error => {
+                    console.error("Could not set clipboard text:", error);
+                }
+            );
         } else if (e.data.type === "emulator_did_run_out_memory") {
             this.#delegate?.emulatorDidRunOutOfMemory?.(this);
         } else if (e.data.type === "emulator_did_have_error") {

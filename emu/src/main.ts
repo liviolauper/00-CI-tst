@@ -53,8 +53,10 @@ const disk = persistBase
     : editKiosk
       ? {...CLARIS_IMPACT_KIOSK_DISK, persistent: true}
       : CLARIS_IMPACT_KIOSK_DISK;
-// Hors maintenance : verrouillage « ClarisImpact seulement » (voir src/kiosk.ts).
-const kiosk = !maintenance;
+// Verrouillage « ClarisImpact seulement » (niveau 1, voir src/kiosk.ts) : DÉSACTIVÉ.
+// Passer à `true` pour le réactiver (voir aussi README.md).
+const KIOSK_ENABLED: boolean = false;
+const kiosk = KIOSK_ENABLED && !maintenance;
 // Kiosque : écran de démarrage opaque, il masque le Finder et l'agrandissement
 // automatique de la fenêtre jusqu'à ce que ClarisImpact soit prêt.
 statusEl.classList.toggle("opaque", kiosk);
