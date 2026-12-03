@@ -2,7 +2,7 @@
 
 Émulateur **auto-hébergé** : Basilisk II compilé en WebAssembly, dérivé d'[Infinite Mac](https://github.com/mihaip/infinite-mac) (Apache-2.0, voir `NOTICE.md`). Aucun serveur d'émulation : tout tourne dans le navigateur du visiteur, le serveur ne sert que des fichiers statiques.
 
-Au chargement de la page, System 7.5.3 démarre (≈ 5 s) et ClarisImpact 2.0 s'ouvre tout seul sur une page **« Untitled 1 – Drawing »** vierge (le document est dans `System Folder › Startup Items`). Écran 640×480. Le verrouillage « ClarisImpact seulement » est désactivé (voir plus bas) ; rien n'est conservé d'un chargement à l'autre.
+Au chargement de la page, System 7.5.3 démarre (≈ 5 s) et ClarisImpact 2.0 s'ouvre tout seul sur une page **« Untitled 1 – Drawing »** vierge (le document est dans `System Folder › Startup Items`). Écran 800×600 (résolution native, pas d'agrandissement). Le verrouillage « ClarisImpact seulement » est désactivé (voir plus bas) ; rien n'est conservé d'un chargement à l'autre.
 
 ## Lancer
 
@@ -17,7 +17,7 @@ npm run preview    # http://127.0.0.1:5175/  (sert dist/ à la racine)
 
 | Chemin | Rôle |
 |---|---|
-| `src/main.ts` | Page : crée l'`Emulator` (640×480, Quadra 650, disque kiosque), branche le verrouillage (désactivé) |
+| `src/main.ts` | Page : crée l'`Emulator` (800×600, Quadra 650, disque kiosque), branche le verrouillage (désactivé) |
 | `src/kiosk.ts` | Verrouillage : garde-fous souris/clavier, surveillance du Finder, agrandissement de la fenêtre au démarrage |
 | `src/kiosk-signatures.ts` | Empreinte du titre « Special » du Finder (référence de la surveillance) |
 | `src/defs/system-disk.ts` | Définition des disques (System 7.5.3 d'origine, disque kiosque) |
@@ -43,7 +43,7 @@ Description du verrouillage, une fois actif (code : `src/kiosk.ts`) :
 
 **Limites.** Ce n'est pas une barrière de sécurité : le code tourne chez le visiteur, qui peut ouvrir les outils de développement et piloter l'émulateur. Cela évite les fausses manœuvres et relance la session si elles arrivent. Rien n'est conservé entre deux chargements. Un visiteur peut encore déplacer la fenêtre (bureau visible) : cliquer le bureau ramène au Finder, donc relance automatique en ≈ 2 s. Les modules du Control Strip (profondeur, volume) restent accessibles.
 
-**Dépendances de géométrie** (valables pour ce disque : barre de menus de 20 px, ClarisImpact 2.0) : zones de menus et ligne « Quit » (y 266–296) dans `kiosk.ts` ; bord droit de la fenêtre à l'ouverture (colonnes x = 601-602) et case de redimensionnement (≈ 594, 471). Si le disque ou la présentation de ClarisImpact change, relever à nouveau ces valeurs.
+**Dépendances de géométrie** (valables pour ce disque : barre de menus de 20 px, ClarisImpact 2.0) : zones de menus et ligne « Quit » (y 266–296) dans `kiosk.ts` ; bord droit de la fenêtre à l'ouverture (colonnes x = 601-602) et case de redimensionnement (≈ 594, 471). Si le disque ou la présentation de ClarisImpact change, relever à nouveau ces valeurs. **Relevées en 640×480** : à refaire pour l'écran 800×600 avant toute réactivation.
 
 ### Maintenance (`npm run dev` seulement)
 
@@ -72,7 +72,7 @@ Ne pas recharger une page `reset=1` en cours de session : cela efface le disque.
 
 Le starter Parcel (dossier parent) embarque l'émulateur par une iframe de **même origine** :
 
-- `src/index.html` : `<iframe data-src="emu/" width="640" height="480" allow="cross-origin-isolated">` et un bouton `.emu__reset`. `data-src` et non `src` : Parcel ne cherche pas à le résoudre, et `src/js/main.js` ne charge l'iframe que lorsqu'elle approche de l'écran ; le même fichier branche le bouton (rechargement de l'iframe).
+- `src/index.html` : `<iframe data-src="emu/" width="800" height="600" allow="cross-origin-isolated">` et un bouton `.emu__reset`. `data-src` et non `src` : Parcel ne cherche pas à le résoudre, et `src/js/main.js` ne charge l'iframe que lorsqu'elle approche de l'écran ; le même fichier branche le bouton (rechargement de l'iframe).
 - `.proxyrc.js` (dev) : pose COOP/COEP sur **toutes** les réponses (la page d'index doit aussi être isolée, sinon l'iframe retombe en mode lent) et sert `emu/dist` sous `/emu/`.
 - `npm run dev` (racine) reconstruit `emu` puis lance Parcel ; `npm run build` reconstruit `emu`, construit le site et copie `emu/dist` dans `dist/emu`.
 

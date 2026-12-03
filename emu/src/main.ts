@@ -15,8 +15,8 @@ import {
 import {FINDER_MENU_SIGNATURE} from "@/kiosk-signatures";
 
 // Format 4:3 prévu dans le croquis du site.
-const SCREEN_WIDTH = 640;
-const SCREEN_HEIGHT = 480;
+const SCREEN_WIDTH = 800;
+const SCREEN_HEIGHT = 600;
 
 const canvas = document.getElementById("screen") as HTMLCanvasElement;
 const statusEl = document.getElementById("status") as HTMLElement;
