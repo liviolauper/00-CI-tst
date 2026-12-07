@@ -718,13 +718,11 @@
   }
 }
 
-// Carte du bloc 10 : même état de départ que .reveal, mais animée par GSAP
-// (tstUXI.js, section 3b). Pas de transition CSS : elle gênerait GSAP.
-// Garder cette règle avant le @media 1180 px (là, la carte reste opaque).
+// Carte du bloc 10 : toute son animation est en GSAP (tstUXI.js, section 3b).
+// Ici, seulement la cacher le temps que le JS charge. GSAP la rend visible
+// (autoAlpha). visibility et non display : la place de la carte est gardée.
 .ux [data-gsap-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: none;
+  visibility: hidden;
 }
 
 // Sous 1180 px : une seule colonne, l'anecdote passe au-dessus du texte
@@ -758,8 +756,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ux .reveal,
-  .ux [data-gsap-reveal] {
+  .ux .reveal {
     opacity: 1;
     transform: none;
     transition: none;

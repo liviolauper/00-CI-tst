@@ -4,7 +4,7 @@
 //   1. Références et utilitaires
 //   2. Apparitions au scroll (.reveal)
 //   3. Anecdotes : activation du zoning principal / secondaire
-//   3b. Carte du bloc 10 : apparition en GSAP (ScrollTrigger)
+//   3b. EXEMPLE GSAP : carte du bloc 10, animation 100 % GSAP
 //   4. Progression du scroll (barre, héros, chapitre en cours)
 //   5. Lecteur audio (durée simulée tant qu'aucun fichier n'est fourni)
 //   6. Exercices : fenêtres construites depuis le modèle, skip, palette
@@ -85,44 +85,93 @@ function initAnecdotes() {
   anecdotes.forEach((anecdote) => observer.observe(anecdote));
 }
 
-// --------------------------------------------------------------------------
-// 3b. CARTE DU BLOC 10 (GSAP) — même rendu que .reveal : fondu + montée de
-//     24 px, une seule fois, quand la carte passe sous 88 % de l'écran.
-//     Durée et courbe lues dans les tokens CSS (--duration-base,
-//     --ease-standard) pour rester alignées sur le reste de la page.
-//     État de départ et cas « mouvement réduit » : _tstUXI.scss, section 10.
-// --------------------------------------------------------------------------
 
-// Token CSS → courbe GSAP : cubic-bezier(…) → CustomEase, steps(n) → "steps(n)"
-function easeFromToken(el, name) {
-  const value = getComputedStyle(el).getPropertyValue(name).trim();
-  const bezier = value.match(/cubic-bezier\(([^)]+)\)/);
-  if (bezier) {
-    const [x1, y1, x2, y2] = bezier[1].split(",").map(Number);
-    return CustomEase.create(name, `M0,0 C${x1},${y1} ${x2},${y2} 1,1`);
-  }
-  const steps = value.match(/steps\((\d+)/);
-  return steps ? `steps(${steps[1]})` : "none";
+
+
+
+
+// ##########################################################################
+// ##########################################################################
+// 3b. EXEMPLE GSAP — CARTE DU BLOC 10 (« Pourquoi créer Claris ? »)
+//
+//     Toute l'animation de la carte est ici. Le CSS ne fait que la cacher
+//     (visibility: hidden) le temps que ce fichier charge : _tstUXI.scss,
+//     section 10, règle [data-gsap-reveal].
+//     Imports GSAP : en haut du fichier.
+//
+//     Rendu :
+//     - grand écran (> 1180 px) : fondu 0 → 1 + montée de 24 px ;
+//     - petit écran (≤ 1180 px) : montée de 24 px seule, carte déjà opaque ;
+//     - mouvement réduit : carte affichée tout de suite, sans animation.
+//     Une seule fois, quand la carte passe sous 88 % de la hauteur de l'écran.
+//     Durée 0,6 s, courbe = token --ease-standard du mode Neo.
+// ##########################################################################
+// ##########################################################################
+
+function initGsapCard() {
+  const card = document.querySelector("[data-gsap-reveal]");
+  if (!card) return;
+
+  // Courbe identique au CSS : cubic-bezier(0.22, 0.61, 0.36, 1)
+  const easeStandard = CustomEase.create("ease-standard", "M0,0 C0.22,0.61 0.36,1 1,1");
+
+  // Coupe les transitions CSS héritées de .beat .side : elles freineraient GSAP
+  card.style.transition = "none";
+
+  // Retient si l'apparition a déjà eu lieu (utile si la fenêtre change de taille)
+  let played = false;
+
+  // gsap.matchMedia : relance le code quand une condition change
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      bigScreen: "(min-width: 1181px)",
+      reducedMotion: "(prefers-reduced-motion: reduce)",
+    },
+    (context) => {
+      const { bigScreen, reducedMotion } = context.conditions;
+
+      // Mouvement réduit, ou apparition déjà jouée : carte visible, immobile
+      if (reducedMotion || played) {
+        gsap.set(card, { autoAlpha: 1, y: 0 });
+        return;
+      }
+
+      // État de départ : 24 px plus bas ; transparente sur grand écran seulement
+      // (autoAlpha = opacity + visibility : remplace le visibility: hidden du CSS)
+      gsap.set(card, { autoAlpha: bigScreen ? 0 : 1, y: 24 });
+
+      // Apparition au scroll
+      gsap.to(card, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.6,
+        ease: easeStandard,
+        scrollTrigger: {
+          // Déclencheur = le bloc : la carte est sticky, sa position varie.
+          // +24 : la carte, décalée de 24 px, commence 24 px sous le haut du bloc.
+          trigger: card.closest(".beat"),
+          start: "top+=24 88%",
+          once: true,
+          onEnter: () => {
+            played = true;
+          },
+        },
+      });
+    }
+  );
 }
 
-function initGsapCards() {
-  if (reduceMotion) return; // le CSS affiche déjà la carte
-  document.querySelectorAll("[data-gsap-reveal]").forEach((card) => {
-    gsap.to(card, {
-      opacity: 1,
-      y: 0, // part du translateY(24px) posé en CSS
-      duration: parseFloat(getComputedStyle(card).getPropertyValue("--duration-base")) / 1000,
-      ease: easeFromToken(card, "--ease-standard"),
-      scrollTrigger: {
-        // Déclencheur = le bloc (la carte est sticky : sa position varie).
-        // +24 : la carte, décalée de 24 px, commence 24 px sous le haut du bloc.
-        trigger: card.closest(".beat"),
-        start: "top+=24 88%",
-        once: true,
-      },
-    });
-  });
-}
+// ##########################################################################
+// FIN DE L'EXEMPLE GSAP
+// ##########################################################################
+
+
+
+
+
+
 
 // --------------------------------------------------------------------------
 // 4. PROGRESSION DU SCROLL — met à jour des variables CSS et le chapitre
@@ -340,6 +389,6 @@ function initExercises() {
 initReveal();
 initExercises(); // avant initScroll : la hauteur de la page en dépend
 initAnecdotes();
-initGsapCards();
+initGsapCard();
 initScroll();
 initPlayer();
