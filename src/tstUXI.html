@@ -31,6 +31,15 @@
       </div>
     </header>
 
+    <!-- ============================================================
+         [ScrollSmoother] Début des enveloppes du défilement lissé.
+         Tout ce qui défile (contenu + pied de page) est à l'intérieur.
+         Les éléments fixes (barre du haut, lecteur audio) restent dehors :
+         sous ScrollSmoother, un position: fixed à l'intérieur défilerait.
+         ============================================================ -->
+    <div id="smooth-wrapper">
+    <div id="smooth-content">
+
     <main class="story" id="top">
       <!-- ==========================================================
            2. HÉROS — titre, accroche, fond « Aurore » animé au scroll
@@ -100,10 +109,13 @@
         <!-- Bloc 3 · Du dessin à la bureautique -->
         <div class="beat beat--anecdote beat--left" data-title="Du dessin à la bureautique" data-audio-start="110">
           <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
-          <aside class="side reveal">
-            <p class="caption">// narration secondaire · anecdote à venir</p>
-            <div class="ph-image" role="img" aria-label="Image à venir"></div>
-          </aside>
+          <!-- [ScrollSmoother] .side-pin : enveloppe épinglée (remplace le sticky) -->
+          <div class="side-pin">
+            <aside class="side reveal">
+              <p class="caption">// narration secondaire · anecdote à venir</p>
+              <div class="ph-image" role="img" aria-label="Image à venir"></div>
+            </aside>
+          </div>
           <article class="main reveal">
             <p class="caption caption--block">Bloc 3</p>
             <h3 class="heading">Du dessin à la bureautique</h3>
@@ -175,10 +187,13 @@
             <p class="body">C’est cette version 2.0 que montre ce site, telle qu’elle s’affichait sous System 7.5.3, un système de 1996. En haut de l’écran, une barre de menus propose File, Edit, View, Layout, Arrange, Text et Window. Une palette d’outils occupe le bord gauche. Au-dessus de la page, une barre d’attributs regroupe des réglages comme la couleur, le motif et le style du texte. Le titre de la fenêtre indique le type du document : ici, « Drawing ».</p>
           </article>
           <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
-          <aside class="side reveal">
-            <p class="caption">// narration secondaire · anecdote à venir</p>
-            <div class="ph-image" role="img" aria-label="Image à venir"></div>
-          </aside>
+          <!-- [ScrollSmoother] .side-pin : enveloppe épinglée (remplace le sticky) -->
+          <div class="side-pin">
+            <aside class="side reveal">
+              <p class="caption">// narration secondaire · anecdote à venir</p>
+              <div class="ph-image" role="img" aria-label="Image à venir"></div>
+            </aside>
+          </div>
         </div>
 
         <!-- Exercice 7 (optionnel, fermable) : fenêtre System 7.5.3 construite par tstUXI.js -->
@@ -240,11 +255,14 @@
         <!-- Bloc 10 · Pourquoi créer Claris ? -->
         <div class="beat beat--anecdote beat--left" data-title="Pourquoi créer Claris ?" data-audio-start="752">
           <!-- Narration secondaire (anecdotes de Nonno) : emplacement réservé -->
-          <!-- Apparition animée par GSAP (tstUXI.js, section 3b), pas par .reveal -->
-          <aside class="side" data-gsap-reveal>
-            <p class="caption">// narration secondaire · anecdote à venir</p>
-            <div class="ph-image" role="img" aria-label="Image à venir"></div>
-          </aside>
+          <!-- [ScrollSmoother] .side-pin : enveloppe épinglée (remplace le sticky) -->
+          <div class="side-pin">
+            <!-- Apparition animée par GSAP (tstUXI.js, section 3b), pas par .reveal -->
+            <aside class="side" data-gsap-reveal>
+              <p class="caption">// narration secondaire · anecdote à venir</p>
+              <div class="ph-image" role="img" aria-label="Image à venir"></div>
+            </aside>
+          </div>
           <article class="main reveal">
             <p class="caption caption--block">Bloc 10</p>
             <h3 class="heading">Pourquoi créer Claris ?</h3>
@@ -286,6 +304,10 @@
     <footer class="ux-footer">
       <p>Claris’Impact · test d’interface · sans audio réel</p>
     </footer>
+
+    </div>
+    </div>
+    <!-- [ScrollSmoother] Fin des enveloppes du défilement lissé -->
 
     <!-- ============================================================
          6. LECTEUR AUDIO — fixé en bas. Sans fichier : la durée est simulée

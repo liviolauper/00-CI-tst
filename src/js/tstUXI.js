@@ -4,6 +4,7 @@
 //   1. Références et utilitaires
 //   2. Apparitions au scroll (.reveal)
 //   3. Anecdotes : activation du zoning principal / secondaire
+//   3a. SCROLLSMOOTHER : défilement lissé + cartes épinglées
 //   3b. EXEMPLE GSAP : carte du bloc 10, animation 100 % GSAP
 //   4. Progression du scroll (barre, héros, chapitre en cours)
 //   5. Lecteur audio (durée simulée tant qu'aucun fichier n'est fourni)
@@ -11,13 +12,16 @@
 //   7. Démarrage
 // GSAP (ScrollTrigger, pin…) viendra remplacer les sections 2 à 4 : chaque
 // fonction correspond à un ScrollTrigger à créer.
+// Toutes les lignes liées à ScrollSmoother portent la marque [ScrollSmoother]
+// (à chercher avec Cmd+F), ici comme dans tstUXI.html et _tstUXI.scss.
 // ==========================================================================
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother"; // [ScrollSmoother]
 import { CustomEase } from "gsap/CustomEase";
 
-gsap.registerPlugin(ScrollTrigger, CustomEase);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, CustomEase); // [ScrollSmoother]
 
 // --------------------------------------------------------------------------
 // 1. RÉFÉRENCES ET UTILITAIRES
@@ -32,10 +36,17 @@ const marks = [...document.querySelectorAll(".hero, .beat")];
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
+// [ScrollSmoother] Instance créée en section 3a (null si mouvement réduit)
+let smoother = null;
+
+// [ScrollSmoother] Position de scroll affichée : la valeur lissée si le
+// ScrollSmoother tourne, sinon le scroll natif du navigateur
+const getScrollY = () => (smoother ? smoother.scrollTop() : window.scrollY);
+
 // 0 → 1 : avancement du scroll dans toute la page
 const pageProgress = () => {
   const max = root.scrollHeight - window.innerHeight;
-  return max > 0 ? clamp(window.scrollY / max) : 0;
+  return max > 0 ? clamp(getScrollY() / max) : 0; // [ScrollSmoother] getScrollY
 };
 
 // 125 → "2:05"
@@ -84,6 +95,83 @@ function initAnecdotes() {
   );
   anecdotes.forEach((anecdote) => observer.observe(anecdote));
 }
+
+
+
+
+
+// ##########################################################################
+// ##########################################################################
+// 3a. [ScrollSmoother] DÉFILEMENT LISSÉ — EXEMPLE (lié à l'exemple 3b dessous)
+//
+//     Problème : une molette à crans fait avancer la page par sauts.
+//     ScrollSmoother garde le scroll natif (barre de défilement, clavier),
+//     mais déplace le contenu (#smooth-content) avec un léger retard : la
+//     page « rattrape » le scroll en douceur au lieu de sauter.
+//
+//     Ce qu'il a fallu adapter ailleurs (marque [ScrollSmoother]) :
+//     - tstUXI.html : enveloppes #smooth-wrapper > #smooth-content autour du
+//       contenu ; barre du haut et lecteur audio laissés dehors (fixes) ;
+//       chaque carte d'anecdote enveloppée dans un .side-pin ;
+//     - _tstUXI.scss : position: sticky retiré (ne marche pas ici) ;
+//     - ce fichier : getScrollY(), progression du scroll, boutons du lecteur.
+//
+//     Mouvement réduit : pas de ScrollSmoother, scroll natif.
+// ##########################################################################
+// ##########################################################################
+
+function initSmoother() {
+  if (reduceMotion) return;
+
+  smoother = ScrollSmoother.create({
+    wrapper: "#smooth-wrapper",
+    content: "#smooth-content",
+    // Temps (s) que met le contenu à rattraper le scroll. 1 = doux sans
+    // paraître « mou » ; monter vers 1.5 pour une ambiance plus lente.
+    smooth: 1,
+    // Écrans tactiles : léger lissage seulement (le doigt est déjà fluide)
+    smoothTouch: 0.1,
+    // Met à jour barre de progression, héros, chapitre, lecteur à chaque
+    // image du lissage (section 4)
+    onUpdate: updateScroll,
+  });
+
+  // Liens internes (#top…) : défilement lissé au lieu du saut natif
+  document.querySelectorAll('a[href^="#"]').forEach((link) =>
+    link.addEventListener("click", (event) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      smoother.scrollTo(target, true, "top top");
+    })
+  );
+}
+
+// Cartes d'anecdote épinglées : remplace l'ancien position: sticky; top: 96px.
+// La carte reste à 96 px du haut de l'écran tant que son bloc défile, puis
+// repart avec lui. Grand écran seulement (en dessous : une seule colonne).
+// On épingle l'enveloppe .side-pin, pas la carte : l'épinglage déplace
+// l'élément avec transform, ce qui écraserait l'animation de la carte (y).
+function initSidePins() {
+  gsap.matchMedia().add("(min-width: 1181px)", () => {
+    document.querySelectorAll(".side-pin").forEach((pin) => {
+      const beat = pin.closest(".beat");
+      ScrollTrigger.create({
+        trigger: pin,
+        start: "top 96px",
+        // Durée de l'épinglage = hauteur du bloc − hauteur de la carte
+        end: () => `+=${Math.max(0, beat.offsetHeight - pin.offsetHeight)}`,
+        pin: true,
+        pinSpacing: false, // comme sticky : n'ajoute pas d'espace à la page
+        invalidateOnRefresh: true, // recalcule à chaque redimensionnement
+      });
+    });
+  });
+}
+
+// ##########################################################################
+// FIN DE L'EXEMPLE SCROLLSMOOTHER
+// ##########################################################################
 
 
 
@@ -149,7 +237,9 @@ function initGsapCard() {
         duration: 0.6,
         ease: easeStandard,
         scrollTrigger: {
-          // Déclencheur = le bloc : la carte est sticky, sa position varie.
+          // Déclencheur = le bloc : la carte est épinglée, sa position varie.
+          // [ScrollSmoother] scroller : rien à préciser, ScrollSmoother le
+          // règle par défaut pour tous les ScrollTrigger.
           // +24 : la carte, décalée de 24 px, commence 24 px sous le haut du bloc.
           trigger: card.closest(".beat"),
           start: "top+=24 88%",
@@ -193,7 +283,7 @@ function updateScroll() {
   root.style.setProperty("--story-progress", progress.toFixed(4));
   if (!reduceMotion) {
     // Avancement du héros : 0 en haut, 1 quand il a quitté l'écran
-    const heroProgress = clamp(window.scrollY / window.innerHeight);
+    const heroProgress = clamp(getScrollY() / window.innerHeight); // [ScrollSmoother] getScrollY
     root.style.setProperty("--hero-p", heroProgress.toFixed(4));
   }
 
@@ -214,7 +304,9 @@ function initScroll() {
       updateScroll();
     });
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // [ScrollSmoother] S'il tourne, son onUpdate appelle déjà updateScroll
+  // (section 3a). L'écouteur natif ne sert qu'en mouvement réduit.
+  if (!smoother) window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   updateScroll();
 }
@@ -298,7 +390,9 @@ function initPlayer() {
   // Aller à une position (0 → 1) : on fait défiler la page en conséquence
   const seekTo = (progress) => {
     const max = root.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: progress * max, behavior: reduceMotion ? "auto" : "smooth" });
+    // [ScrollSmoother] scrollTo du smoother, sinon les deux lissages se battent
+    if (smoother) smoother.scrollTo(progress * max, true);
+    else window.scrollTo({ top: progress * max, behavior: "auto" });
   };
   ui.range.addEventListener("input", () => seekTo(Number(ui.range.value) / 1000));
 
@@ -306,7 +400,10 @@ function initPlayer() {
   const jump = (step) => {
     const index = marks.indexOf(state.mark);
     const target = marks[clamp(index + step, 0, marks.length - 1)];
-    target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    if (!target) return;
+    // [ScrollSmoother] même raison que seekTo
+    if (smoother) smoother.scrollTo(target, true, "center center");
+    else target.scrollIntoView({ behavior: "auto", block: "center" });
   };
   ui.prev.addEventListener("click", () => jump(-1));
   ui.next.addEventListener("click", () => jump(1));
@@ -386,9 +483,11 @@ function initExercises() {
 // --------------------------------------------------------------------------
 // 7. DÉMARRAGE
 // --------------------------------------------------------------------------
+initExercises(); // en premier : la hauteur de la page en dépend
+initSmoother(); // [ScrollSmoother] avant tout ScrollTrigger
 initReveal();
-initExercises(); // avant initScroll : la hauteur de la page en dépend
 initAnecdotes();
+initSidePins(); // [ScrollSmoother] remplace le sticky des cartes
 initGsapCard();
 initScroll();
 initPlayer();

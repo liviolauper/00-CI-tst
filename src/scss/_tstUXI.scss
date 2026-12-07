@@ -337,14 +337,19 @@
       transform var(--duration-slow) var(--ease-standard),
       color var(--duration-slow) var(--ease-standard);
   }
+  // [ScrollSmoother] .side-pin = enveloppe de la carte, placée dans la grille.
+  // Le « sticky » (position: sticky; top: 96px) ne marche pas sous
+  // ScrollSmoother : c'est un pin ScrollTrigger posé sur .side-pin qui le
+  // remplace (tstUXI.js, section 3a). La carte (.side), elle, reste libre
+  // pour ses propres animations (transform).
+  .side-pin {
+    grid-row: 1;
+  }
   .side {
     background: var(--surface-raised);
     border-radius: var(--radius-card);
     box-shadow: var(--elevation-1);
-    grid-row: 1;
     padding: var(--space-lg);
-    position: sticky;
-    top: 96px;
     transition: opacity var(--duration-slow) var(--ease-standard);
     &__title {
       font-size: 18px;
@@ -354,10 +359,10 @@
   }
 
   // Côté de l'anecdote
-  &--left .side {
+  &--left .side-pin {
     grid-column: 1;
   }
-  &--right .side {
+  &--right .side-pin {
     grid-column: 3;
   }
 
@@ -735,12 +740,13 @@
     justify-content: center;
 
     .main,
-    .side {
+    .side-pin {
       grid-column: 1;
-      position: static;
+    }
+    .side-pin {
+      grid-row: 1;
     }
     .side {
-      grid-row: 1;
       opacity: 1;
     }
     .main {
