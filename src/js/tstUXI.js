@@ -1,9 +1,10 @@
 // ==========================================================================
-// tstUXI — comportements de la page de test (aucune dépendance).
+// tstUXI — comportements de la page de test (dépendance : GSAP).
 // Sommaire :
 //   1. Références et utilitaires
 //   2. Apparitions au scroll (.reveal)
 //   3. Anecdotes : activation du zoning principal / secondaire
+//   3b. Carte du bloc 10 : apparition en GSAP (ScrollTrigger)
 //   4. Progression du scroll (barre, héros, chapitre en cours)
 //   5. Lecteur audio (durée simulée tant qu'aucun fichier n'est fourni)
 //   6. Exercices : fenêtres construites depuis le modèle, skip, palette
@@ -11,6 +12,12 @@
 // GSAP (ScrollTrigger, pin…) viendra remplacer les sections 2 à 4 : chaque
 // fonction correspond à un ScrollTrigger à créer.
 // ==========================================================================
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CustomEase } from "gsap/CustomEase";
+
+gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 // --------------------------------------------------------------------------
 // 1. RÉFÉRENCES ET UTILITAIRES
@@ -76,6 +83,45 @@ function initAnecdotes() {
     { rootMargin: "-40% 0px -40% 0px" } // bande étroite au milieu du viewport
   );
   anecdotes.forEach((anecdote) => observer.observe(anecdote));
+}
+
+// --------------------------------------------------------------------------
+// 3b. CARTE DU BLOC 10 (GSAP) — même rendu que .reveal : fondu + montée de
+//     24 px, une seule fois, quand la carte passe sous 88 % de l'écran.
+//     Durée et courbe lues dans les tokens CSS (--duration-base,
+//     --ease-standard) pour rester alignées sur le reste de la page.
+//     État de départ et cas « mouvement réduit » : _tstUXI.scss, section 10.
+// --------------------------------------------------------------------------
+
+// Token CSS → courbe GSAP : cubic-bezier(…) → CustomEase, steps(n) → "steps(n)"
+function easeFromToken(el, name) {
+  const value = getComputedStyle(el).getPropertyValue(name).trim();
+  const bezier = value.match(/cubic-bezier\(([^)]+)\)/);
+  if (bezier) {
+    const [x1, y1, x2, y2] = bezier[1].split(",").map(Number);
+    return CustomEase.create(name, `M0,0 C${x1},${y1} ${x2},${y2} 1,1`);
+  }
+  const steps = value.match(/steps\((\d+)/);
+  return steps ? `steps(${steps[1]})` : "none";
+}
+
+function initGsapCards() {
+  if (reduceMotion) return; // le CSS affiche déjà la carte
+  document.querySelectorAll("[data-gsap-reveal]").forEach((card) => {
+    gsap.to(card, {
+      opacity: 1,
+      y: 0, // part du translateY(24px) posé en CSS
+      duration: parseFloat(getComputedStyle(card).getPropertyValue("--duration-base")) / 1000,
+      ease: easeFromToken(card, "--ease-standard"),
+      scrollTrigger: {
+        // Déclencheur = le bloc (la carte est sticky : sa position varie).
+        // +24 : la carte, décalée de 24 px, commence 24 px sous le haut du bloc.
+        trigger: card.closest(".beat"),
+        start: "top+=24 88%",
+        once: true,
+      },
+    });
+  });
 }
 
 // --------------------------------------------------------------------------
@@ -294,5 +340,6 @@ function initExercises() {
 initReveal();
 initExercises(); // avant initScroll : la hauteur de la page en dépend
 initAnecdotes();
+initGsapCards();
 initScroll();
 initPlayer();
